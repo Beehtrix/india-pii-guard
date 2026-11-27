@@ -48,7 +48,7 @@ A detector knows how to find one type of identifier. It has four parts:
 Format: 5 letters, 4 digits, 1 letter, for example ABCPE1234F.
 
 - The 4th letter is the holder type and must be one of P (person), C (company), H (HUF), F (firm), A (association of persons), T (trust), B (body of individuals), L (local authority), J (artificial juridical person) or G (government). ABCDE1234F is ignored because D is not a holder type.
-- The match must not be joined to other letters or digits, so XABCPE1234F is ignored.
+- The match must not be joined to other letters, so XABCPE1234F is ignored. Digits next to it are allowed, so the PAN inside a GSTIN, or a PAN glued to a phone number, is still masked.
 - Upper and lower case are both found, and both map to the same key.
 
 ### Aadhaar detector
@@ -59,6 +59,13 @@ Format: 12 digits, written as 234567890124, 2345 6789 0124 or 2345-6789-0124.
 - Separators must be consistent, so 2345 6789-0124 is ignored.
 - The number must not be part of a longer number, so a 13-digit transaction ID is ignored.
 - The last digit must pass the Verhoeff checksum. This check stops random 12-digit numbers, such as order IDs, from being masked.
+
+### GSTIN detector
+
+Format: 2-digit state code, then the holder's PAN, then an entity number, the letter Z and a check character, for example 27ABCPE1234F1ZB.
+
+- The check character is a base-36 checksum over the first 14 characters. If it is valid, the whole GSTIN becomes [GSTIN_1].
+- If it is not valid (a typo, or a made-up number), the GSTIN detector skips it and the PAN detector masks the PAN inside, so the PAN never leaks.
 
 ### Verhoeff checksum
 

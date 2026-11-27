@@ -25,9 +25,11 @@ module IndiaPiiGuard
   module Detectors
     # PAN: AAAPA9999A. The 4th letter is the holder type
     # (P person, C company, H HUF, F firm, A AOP, T trust, B BOI, L local authority, J juridical, G government).
+    # Only letters next to it disqualify a match. Digits do not: a PAN inside a GSTIN
+    # ("27ABCPE1234F1Z5") or glued to a phone number in a bad export must still be masked.
     PAN = Detector.new(
       type: "PAN",
-      pattern: /(?<![A-Za-z0-9])[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z](?![A-Za-z0-9])/i,
+      pattern: /(?<![A-Za-z])[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z](?![A-Za-z])/i,
       normalize: ->(v) { v.upcase }
     )
 
@@ -40,6 +42,16 @@ module IndiaPiiGuard
       normalize: ->(v) { v.delete("^0-9") }
     )
 
-    ALL = [AADHAAR, PAN].freeze
+    # GSTIN: 2-digit state code + the holder's PAN + entity number + "Z" + check character,
+    # for example 27ABCPE1234F1ZB. Masked as a whole when the check character is valid.
+    # If it is not, the PAN detector still masks the PAN inside it.
+    GSTIN = Detector.new(
+      type: "GSTIN",
+      pattern: /(?<![A-Za-z0-9])\d{2}[A-Z]{5}\d{4}[A-Z][0-9A-Z]Z[0-9A-Z](?![A-Za-z0-9])/i,
+      validate: ->(v) { GstinCheck.valid?(v.upcase) },
+      normalize: ->(v) { v.upcase }
+    )
+
+    ALL = [AADHAAR, GSTIN, PAN].freeze
   end
 end

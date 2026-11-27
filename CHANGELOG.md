@@ -4,6 +4,12 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- GSTIN detector with check-character validation (`[GSTIN_1]`).
+
+### Changed
+- PAN is now masked when digits touch it (inside a GSTIN, or glued to a number in a bad export). Only letters next to it stop a match. Previously every GSTIN leaked the PAN inside it.
+
 ### Fixed
 - Verhoeff check accepted letters as zeros (Ruby) and crashed (TypeScript) on non-digit input; both now return false, and the check-digit helper raises an error. An empty string is no longer reported as valid.
 

@@ -1,0 +1,128 @@
+# Architecture
+
+## The big picture
+
+The library has two public functions, **mask** and **unmask**, and a **Vault** that remembers which placeholder stands for which real value. Everything runs in memory inside your application.
+
+```
+ Your text
+    |
+    v
+ [1] Detectors scan the text    ->  candidate matches
+    |
+    v
+ [2] Validate each candidate    ->  drop false positives (bad checksum, wrong format)
+    |
+    v
+ [3] Normalise                  ->  "abcpe1234f" and "ABCPE1234F" become one key
+    |
+    v
+ [4] Resolve overlaps           ->  if two matches cover the same text, keep one
+    |
+    v
+ [5] Vault gives placeholders   ->  [PAN_1], [AADHAAR_1] (same key, same placeholder)
+    |
+    v
+ [6] Replace in the text        ->  masked text + vault + counts
+    |
+    v
+ Masked text goes to the AI model
+    |
+    v
+ AI reply with placeholders  ->  unmask(reply, vault)  ->  reply with real values
+```
+
+## The parts
+
+### Detector
+
+A detector knows how to find one type of identifier. It has four parts:
+
+- **type:** the label used in placeholders, for example PAN.
+- **pattern:** a regular expression that finds candidates.
+- **validate** (optional): a check that rejects candidates that only look right.
+- **normalize** (optional): turns different spellings of the same value into one key.
+
+### PAN detector
+
+Format: 5 letters, 4 digits, 1 letter, for example ABCPE1234F.
+
+- The 4th letter is the holder type and must be one of P (person), C (company), H (HUF), F (firm), A (association of persons), T (trust), B (body of individuals), L (local authority), J (artificial juridical person) or G (government). ABCDE1234F is ignored because D is not a holder type.
+- The match must not be joined to other letters or digits, so XABCPE1234F is ignored.
+- Upper and lower case are both found, and both map to the same key.
+
+### Aadhaar detector
+
+Format: 12 digits, written as 234567890124, 2345 6789 0124 or 2345-6789-0124.
+
+- The first digit must be 2 to 9.
+- Separators must be consistent, so 2345 6789-0124 is ignored.
+- The number must not be part of a longer number, so a 13-digit transaction ID is ignored.
+- The last digit must pass the Verhoeff checksum. This check stops random 12-digit numbers, such as order IDs, from being masked.
+
+### Verhoeff checksum
+
+The Verhoeff algorithm, which UIDAI uses for Aadhaar, catches every single-digit mistake and every swap of two neighbouring digits. The library uses it in two ways: **valid?** checks a full number, and **check_digit** computes the last digit, which is how the synthetic test numbers are made.
+
+### Match
+
+One finding in the text: its type, the original value, the normalised key, and its start and end position.
+
+### Vault
+
+The vault is the memory of the masking.
+
+- It gives each (type, key) pair a placeholder, numbered per type: [PAN_1], [PAN_2], [AADHAAR_1].
+- It maps each placeholder back to the original value, as it was first written.
+- **restore** swaps every known placeholder back. Unknown placeholders, such as [PAN_9], are left as they are.
+- It stays inside your process. Never send it to the AI model and never log it, because it holds the real values.
+- Reusing one vault across many messages keeps the placeholders stable for a whole conversation.
+
+### Guard
+
+The guard runs the pipeline. It collects matches from every detector, keeps only non-overlapping ones (the earlier match wins, then the longer one), asks the vault for placeholders in reading order, and builds the masked text. It returns a result with three fields: **text**, **vault** and **counts** (how many of each type were found).
+
+## Repository layout
+
+```
+india-pii-guard/
+  README.md                  what it is and how to use it
+  fixtures/cases.json        shared test cases for both languages
+  ruby/                      Ruby gem: india_pii_guard
+    lib/india_pii_guard/       verhoeff, detectors, vault, guard
+    test/                      conformance and unit tests
+  js/                        npm package: india-pii-guard
+    src/                       verhoeff, detectors, vault, index
+    test/                      conformance and unit tests
+  docs/                      overview, architecture, user manual
+  .github/workflows/ci.yml   tests on Ruby 3.2 to 3.4 and Node 20 to 24
+  CHANGELOG.md  CONTRIBUTING.md  SECURITY.md  LICENSE (MIT)
+```
+
+## How the two languages stay identical
+
+Every behaviour is written once, as a case in fixtures/cases.json: the input, the expected masked text, and optionally the expected unmasked text and sample AI replies. Both test suites read the same file. A change that passes in Ruby but fails in TypeScript, or the other way round, fails CI and cannot be merged.
+
+The 21 cases today cover: text with no PII, single and repeated PANs, lower case, an invalid holder type, a PAN joined to other characters, Hindi text around a PAN, every Aadhaar format, a bad checksum, numbers starting with 0 or 1, a 13-digit number, the same Aadhaar in two formats, and a full customer record with AI replies.
+
+## Design decisions
+
+- **Validation over plain regex.** False positives matter, because masking an order ID breaks the text the AI needs.
+- **Lean towards masking when the surroundings are unclear.** An Aadhaar number right after a hyphen, as in ID-234567890124, is masked.
+- **Placeholders are plain text in square brackets.** AI models copy them reliably, and people can read them in logs.
+- **Numbering per type** ([PAN_1], [AADHAAR_1]) instead of one global counter, so placeholders stay short and readable.
+- **No dependencies,** so the library is safe to add to regulated codebases and easy to audit.
+
+## Known limits
+
+- It finds identifiers by pattern. It does not catch PII written in words or split across lines.
+- It does not detect names or addresses yet.
+- If the AI model changes a placeholder, for example writes [PAN 1], unmask cannot restore it.
+- It reduces exposure. It is not a compliance certificate.
+
+## How to add a new detector
+
+1. Add cases to fixtures/cases.json: values that must be masked and values that must not be.
+2. Add the detector in ruby/lib/india_pii_guard/detectors.rb and add it to ALL.
+3. Add the same detector in js/src/detectors.ts and add it to ALL.
+4. Run both test suites, then add a line to CHANGELOG.md.

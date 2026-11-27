@@ -1,0 +1,22 @@
+# frozen_string_literal: true
+
+require_relative "india_pii_guard/version"
+require_relative "india_pii_guard/verhoeff"
+require_relative "india_pii_guard/detectors"
+require_relative "india_pii_guard/vault"
+require_relative "india_pii_guard/guard"
+
+# Mask Indian PII before text reaches an LLM, then restore it in the response.
+#
+#   result = IndiaPiiGuard.mask("PAN ABCPE1234F")
+#   result.text                                   # => "PAN [PAN_1]"
+#   IndiaPiiGuard.unmask(llm_reply, result.vault) # real values back
+module IndiaPiiGuard
+  def self.mask(text, vault: Vault.new, detectors: Detectors::ALL)
+    Guard.new(detectors: detectors).mask(text, vault: vault)
+  end
+
+  def self.unmask(text, vault)
+    vault.restore(text)
+  end
+end

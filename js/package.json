@@ -1,0 +1,55 @@
+{
+  "name": "india-pii-guard",
+  "version": "0.1.0",
+  "description": "Mask Indian PII (PAN, Aadhaar, ...) before text reaches an LLM, and restore it after.",
+  "license": "MIT",
+  "author": "Bhushan Naidu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bhushan-naidu/india-pii-guard.git",
+    "directory": "js"
+  },
+  "homepage": "https://github.com/bhushan-naidu/india-pii-guard",
+  "keywords": [
+    "pii",
+    "llm",
+    "redaction",
+    "india",
+    "aadhaar",
+    "pan",
+    "privacy",
+    "ai"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --clean && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "prepack": "cp ../README.md ../LICENSE . && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsup": "^8.5.1",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.7"
+  }
+}

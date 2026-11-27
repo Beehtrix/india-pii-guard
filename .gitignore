@@ -1,0 +1,17 @@
+# Ruby
+ruby/Gemfile.lock
+ruby/pkg/
+ruby/*.gem
+
+# JS
+js/node_modules/
+js/dist/
+js/*.tgz
+
+# Copied in at release time
+ruby/README.md
+ruby/LICENSE
+js/README.md
+js/LICENSE
+
+.DS_Store

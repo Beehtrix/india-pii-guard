@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+## [0.1.0] - 2026-11-28
+
+### Added
+- `mask` and `unmask` for Ruby (`india_pii_guard`) and TypeScript (`india-pii-guard`).
+- PAN detector with holder-type check.
+- Aadhaar detector with Verhoeff checksum, plain, spaced and hyphenated formats.
+- `Vault` for stable placeholders across a conversation.
+- Shared conformance cases in `fixtures/cases.json`, run by both packages.

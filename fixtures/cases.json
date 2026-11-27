@@ -1,0 +1,47 @@
+{
+  "_note": "Shared conformance cases. The Ruby and TypeScript packages must both pass every case. All numbers are synthetic. 'unmasked' defaults to 'input' when omitted.",
+  "cases": [
+    { "name": "empty string", "input": "", "masked": "" },
+    { "name": "no pii", "input": "Loan of 500000 approved on 2026-11-28.", "masked": "Loan of 500000 approved on 2026-11-28." },
+
+    { "name": "pan basic", "input": "My PAN is ABCPE1234F.", "masked": "My PAN is [PAN_1]." },
+    { "name": "pan after colon", "input": "PAN:ABCPE1234F", "masked": "PAN:[PAN_1]" },
+    { "name": "two different pans", "input": "ABCPE1234F and XYZCA9876K", "masked": "[PAN_1] and [PAN_2]" },
+    { "name": "same pan twice keeps one placeholder", "input": "ABCPE1234F again ABCPE1234F", "masked": "[PAN_1] again [PAN_1]" },
+    {
+      "name": "pan in different case is the same value",
+      "input": "PAN abcpe1234f, confirmed ABCPE1234F",
+      "masked": "PAN [PAN_1], confirmed [PAN_1]",
+      "unmasked": "PAN abcpe1234f, confirmed abcpe1234f"
+    },
+    { "name": "pan with invalid holder type is ignored", "input": "Code ABCDE1234F", "masked": "Code ABCDE1234F" },
+    { "name": "pan glued to letters is ignored", "input": "XABCPE1234F", "masked": "XABCPE1234F" },
+    { "name": "pan glued to digits is ignored", "input": "ABCPE1234F9", "masked": "ABCPE1234F9" },
+    { "name": "pan inside hindi text", "input": "नाम: रवि, PAN: ABCPE1234F", "masked": "नाम: रवि, PAN: [PAN_1]" },
+
+    { "name": "aadhaar plain", "input": "Aadhaar 234567890124", "masked": "Aadhaar [AADHAAR_1]" },
+    { "name": "aadhaar with spaces", "input": "Aadhaar 2345 6789 0124", "masked": "Aadhaar [AADHAAR_1]" },
+    { "name": "aadhaar with hyphens", "input": "Aadhaar 2345-6789-0124", "masked": "Aadhaar [AADHAAR_1]" },
+    { "name": "aadhaar after a hyphenated label", "input": "ID-234567890124", "masked": "ID-[AADHAAR_1]" },
+    { "name": "aadhaar with mixed separators is ignored", "input": "2345 6789-0124", "masked": "2345 6789-0124" },
+    { "name": "aadhaar with bad checksum is ignored", "input": "Order 234567890125", "masked": "Order 234567890125" },
+    { "name": "aadhaar cannot start with 0 or 1", "input": "Ref 123456789012", "masked": "Ref 123456789012" },
+    { "name": "13 digit number is not aadhaar", "input": "Txn 9234567890124", "masked": "Txn 9234567890124" },
+    {
+      "name": "same aadhaar in two formats keeps one placeholder",
+      "input": "234567890124 / 2345 6789 0124",
+      "masked": "[AADHAAR_1] / [AADHAAR_1]",
+      "unmasked": "234567890124 / 234567890124"
+    },
+
+    {
+      "name": "mixed record",
+      "input": "Customer Ravi, PAN ABCPE1234F, Aadhaar 9876 5432 1012, alt Aadhaar 512345678903, loan 500000.",
+      "masked": "Customer Ravi, PAN [PAN_1], Aadhaar [AADHAAR_1], alt Aadhaar [AADHAAR_2], loan 500000.",
+      "replies": [
+        { "reply": "Verified [PAN_1] against [AADHAAR_1].", "expected": "Verified ABCPE1234F against 9876 5432 1012." },
+        { "reply": "Unknown [PAN_9] stays as is.", "expected": "Unknown [PAN_9] stays as is." }
+      ]
+    }
+  ]
+}

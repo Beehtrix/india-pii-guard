@@ -35,9 +35,13 @@ module IndiaPiiGuard
 
     # Aadhaar: 12 digits, first digit 2-9, last digit is a Verhoeff checksum.
     # Accepts "234567890123", "2345 6789 0123" and "2345-6789-0123".
+    # Separators: one or two spaces of any kind that text copied from PDFs, Word and web pages
+    # produces (normal, non-breaking U+00A0, thin U+2009, narrow no-break U+202F), or one hyphen
+    # or dash (U+2010 to U+2013, which Word's autocorrect creates). Both gaps must use the same separator.
+    AADHAAR_SEPARATOR = "((?:[ \u00A0\u2009\u202F]{1,2}|[-\u2010-\u2013])?)"
     AADHAAR = Detector.new(
       type: "AADHAAR",
-      pattern: /(?<!\d)[2-9]\d{3}([ -]?)\d{4}\1\d{4}(?!\d)/,
+      pattern: /(?<!\d)[2-9]\d{3}#{AADHAAR_SEPARATOR}\d{4}\1\d{4}(?!\d)/,
       validate: ->(v) { Verhoeff.valid?(v.delete("^0-9")) },
       normalize: ->(v) { v.delete("^0-9") }
     )

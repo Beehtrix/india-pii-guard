@@ -11,6 +11,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - PAN is now masked when digits touch it (inside a GSTIN, or glued to a number in a bad export). Only letters next to it stop a match. Previously every GSTIN leaked the PAN inside it.
 
 ### Fixed
+- Aadhaar numbers copied from PDFs, Word or web pages were not masked: non-breaking and thin spaces, double spaces, and en dashes are now accepted as separators.
 - Verhoeff check accepted letters as zeros (Ruby) and crashed (TypeScript) on non-digit input; both now return false, and the check-digit helper raises an error. An empty string is no longer reported as valid.
 
 ## [0.1.0] - 2026-11-28

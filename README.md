@@ -20,7 +20,7 @@ Teams in lending, insurance, payments and healthcare want to use LLMs on custome
 | Type | Example | How false positives are avoided | Status |
 |---|---|---|---|
 | PAN | `ABCPE1234F` | 4th letter must be a valid holder type; must not be part of a longer word (digits next to it are fine) | ✅ v0.1 |
-| Aadhaar | `2345 6789 0124` | First digit 2–9, Verhoeff checksum must pass, consistent separators | ✅ v0.1 |
+| Aadhaar | `2345 6789 0124` | First digit 2–9, Verhoeff checksum must pass, consistent separators (spaces of any kind, hyphens or dashes) | ✅ v0.1 |
 | Indian mobile | `+91 98765 43210` | | 🗓️ planned |
 | IFSC | `HDFC0001234` | | 🗓️ planned |
 | GSTIN | `27ABCPE1234F1ZB` | Check character must be valid; if it isn't, the PAN inside is still masked | ✅ unreleased |

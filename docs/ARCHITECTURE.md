@@ -56,7 +56,7 @@ Format: 5 letters, 4 digits, 1 letter, for example ABCPE1234F.
 Format: 12 digits, written as 234567890124, 2345 6789 0124 or 2345-6789-0124.
 
 - The first digit must be 2 to 9.
-- Separators must be consistent, so 2345 6789-0124 is ignored.
+- Separators can be one or two spaces of any kind (including the non-breaking and thin spaces that PDFs, Word and web pages produce) or one hyphen or dash. Both gaps must use the same separator, so 2345 6789-0124 is ignored.
 - The number must not be part of a longer number, so a 13-digit transaction ID is ignored.
 - The last digit must pass the Verhoeff checksum. This check stops random 12-digit numbers, such as order IDs, from being masked.
 

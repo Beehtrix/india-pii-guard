@@ -11,7 +11,11 @@ module IndiaPiiGuard
     # Replace PII with placeholders like [PAN_1].
     # Pass the same vault for every message in a conversation.
     def mask(text, vault: Vault.new)
-      matches = pick_non_overlapping(@detectors.flat_map { |d| d.scan(text) })
+      # Detectors read a copy with Indian-script digits as 0-9 (same length, same positions).
+      # The original text is what gets replaced and what the vault stores.
+      scan_text = Digits.to_ascii(text)
+      matches = pick_non_overlapping(@detectors.flat_map { |d| d.scan(scan_text) })
+      matches.each { |m| m.value = text[m.start...m.finish] }
 
       tokens = matches.map { |m| vault.token_for(m) } # assigned in reading order
       masked = text.dup

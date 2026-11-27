@@ -28,6 +28,8 @@ Teams in lending, insurance, payments and healthcare want to use LLMs on custome
 | Bank account | `123456789012` | | 🗓️ planned |
 | Your own patterns | policy, proposal or loan numbers | | 🗓️ planned |
 
+Numbers written in Indian-script digits (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam) are detected too, and restored exactly as written.
+
 All numbers in this repo are synthetic.
 
 ## Install

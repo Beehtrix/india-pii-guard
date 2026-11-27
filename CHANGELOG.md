@@ -6,6 +6,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ### Added
 - GSTIN detector with check-character validation (`[GSTIN_1]`).
+- Numbers written in Indian-script digits (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam) are detected. `unmask` restores them exactly as written.
 
 ### Changed
 - PAN is now masked when digits touch it (inside a GSTIN, or glued to a number in a bad export). Only letters next to it stop a match. Previously every GSTIN leaked the PAN inside it.

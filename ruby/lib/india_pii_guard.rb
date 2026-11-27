@@ -3,6 +3,7 @@
 require_relative "india_pii_guard/version"
 require_relative "india_pii_guard/verhoeff"
 require_relative "india_pii_guard/gstin_check"
+require_relative "india_pii_guard/digits"
 require_relative "india_pii_guard/detectors"
 require_relative "india_pii_guard/vault"
 require_relative "india_pii_guard/guard"

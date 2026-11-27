@@ -48,6 +48,14 @@
       "unmasked": "234567890124 / 234567890124"
     },
 
+    {"name": "aadhaar in devanagari digits", "input": "आधार २३४५ ६७८९ ०१२४", "masked": "आधार [AADHAAR_1]"},
+    {"name": "aadhaar in bengali digits", "input": "আধার ২৩৪৫ ৬৭৮৯ ০১২৪", "masked": "আধার [AADHAAR_1]"},
+    {"name": "aadhaar in tamil digits", "input": "ஆதார் ௨௩௪௫ ௬௭௮௯ ௦௧௨௪", "masked": "ஆதார் [AADHAAR_1]"},
+    {"name": "aadhaar in gujarati digits without spaces", "input": "આધાર ૨૩૪૫૬૭૮૯૦૧૨૪", "masked": "આધાર [AADHAAR_1]"},
+    {"name": "same aadhaar in devanagari and latin digits keeps one placeholder", "input": "२३४५६७८९०१२४ / 234567890124", "masked": "[AADHAAR_1] / [AADHAAR_1]", "unmasked": "२३४५६७८९०१२४ / २३४५६७८९०१२४"},
+    {"name": "devanagari digits with bad checksum are ignored", "input": "आदेश २३४५६७८९०१२५", "masked": "आदेश २३४५६७८९०१२५"},
+    {"name": "pan with devanagari digits", "input": "PAN ABCPE१२३४F", "masked": "PAN [PAN_1]"},
+
     {
       "name": "mixed record",
       "input": "Customer Ravi, PAN ABCPE1234F, Aadhaar 9876 5432 1012, alt Aadhaar 512345678903, loan 500000.",

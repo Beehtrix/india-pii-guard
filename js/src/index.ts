@@ -1,10 +1,12 @@
 import { ALL, scan, type Detector, type Match } from "./detectors.js";
+import { toAsciiDigits } from "./digits.js";
 import { Vault } from "./vault.js";
 
 export { PAN, AADHAAR, GSTIN, ALL, type Detector, type Match } from "./detectors.js";
 export { gstinValid, gstinCheckChar } from "./gstin.js";
 export { Vault } from "./vault.js";
 export { verhoeffValid, verhoeffCheckDigit } from "./verhoeff.js";
+export { toAsciiDigits } from "./digits.js";
 
 export interface MaskOptions {
   /** Pass the same vault for every message in a conversation. */
@@ -22,7 +24,11 @@ export interface MaskResult {
 export function mask(text: string, options: MaskOptions = {}): MaskResult {
   const vault = options.vault ?? new Vault();
   const detectors = options.detectors ?? ALL;
-  const matches = pickNonOverlapping(detectors.flatMap((d) => scan(d, text)));
+  // Detectors read a copy with Indian-script digits as 0-9 (same length, same positions).
+  // The original text is what gets replaced and what the vault stores.
+  const scanText = toAsciiDigits(text);
+  const matches = pickNonOverlapping(detectors.flatMap((d) => scan(d, scanText)));
+  for (const m of matches) m.value = text.slice(m.start, m.end);
 
   let out = "";
   let cursor = 0;

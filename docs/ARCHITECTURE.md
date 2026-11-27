@@ -8,7 +8,10 @@ The library has two public functions, **mask** and **unmask**, and a **Vault** t
  Your text
     |
     v
- [1] Detectors scan the text    ->  candidate matches
+ [0] Read Indian-script digits  ->  a scan copy where २३४५ reads as 2345 (same positions)
+    |
+    v
+ [1] Detectors scan the copy    ->  candidate matches
     |
     v
  [2] Validate each candidate    ->  drop false positives (bad checksum, wrong format)
@@ -70,6 +73,10 @@ Format: 2-digit state code, then the holder's PAN, then an entity number, the le
 ### Verhoeff checksum
 
 The Verhoeff algorithm, which UIDAI uses for Aadhaar, catches every single-digit mistake and every swap of two neighbouring digits. The library uses it in two ways: **valid?** checks a full number, and **check_digit** computes the last digit, which is how the synthetic test numbers are made.
+
+### Indian-script digits
+
+Before scanning, the guard makes a copy of the text in which the digits of nine Indian scripts (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam) are replaced by 0 to 9. Each digit is one character, so every position in the copy is the same position in the original. Detectors run on the copy, and the replacement happens in the original, so unmask gives back the number exactly as it was written. Because the key is built from the copy, the same Aadhaar written in Devanagari and in Latin digits gets one placeholder.
 
 ### Match
 

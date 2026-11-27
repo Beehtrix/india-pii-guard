@@ -16,8 +16,16 @@
     },
     { "name": "pan with invalid holder type is ignored", "input": "Code ABCDE1234F", "masked": "Code ABCDE1234F" },
     { "name": "pan glued to letters is ignored", "input": "XABCPE1234F", "masked": "XABCPE1234F" },
-    { "name": "pan glued to digits is ignored", "input": "ABCPE1234F9", "masked": "ABCPE1234F9" },
+    { "name": "pan glued to digits is still masked", "input": "ABCPE1234F9", "masked": "[PAN_1]9" },
+    { "name": "pan glued to a phone number in a bad export", "input": "PAN:ABCPE1234F9876543210", "masked": "PAN:[PAN_1]9876543210" },
     { "name": "pan inside hindi text", "input": "नाम: रवि, PAN: ABCPE1234F", "masked": "नाम: रवि, PAN: [PAN_1]" },
+
+    { "name": "gstin with valid check character", "input": "GSTIN 27ABCPE1234F1ZB", "masked": "GSTIN [GSTIN_1]" },
+    { "name": "gstin in lower case", "input": "gstin: 27abcpe1234f1zb", "masked": "gstin: [GSTIN_1]" },
+    { "name": "same pan registered in two states", "input": "27ABCPE1234F1ZB and 29ABCPE1234F2Z6", "masked": "[GSTIN_1] and [GSTIN_2]" },
+    { "name": "gstin and pan together", "input": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB", "masked": "PAN [PAN_1], GSTIN [GSTIN_1]" },
+    { "name": "gstin with a wrong check character still hides the pan", "input": "GSTIN 27ABCPE1234F1Z5", "masked": "GSTIN 27[PAN_1]1Z5" },
+    { "name": "gstin glued to letters is not a gstin", "input": "X27ABCPE1234F1ZB", "masked": "X27[PAN_1]1ZB" },
 
     { "name": "aadhaar plain", "input": "Aadhaar 234567890124", "masked": "Aadhaar [AADHAAR_1]" },
     { "name": "aadhaar with spaces", "input": "Aadhaar 2345 6789 0124", "masked": "Aadhaar [AADHAAR_1]" },

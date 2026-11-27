@@ -26,7 +26,11 @@ const P = [
 
 const INV = [0, 4, 3, 2, 1, 5, 6, 7, 8, 9];
 
+// ASCII digits only. Number("x") is NaN, which would crash the table lookup.
+const DIGITS = /^[0-9]+$/;
+
 export function verhoeffValid(digits: string): boolean {
+  if (typeof digits !== "string" || !DIGITS.test(digits)) return false;
   let c = 0;
   [...digits].reverse().forEach((ch, i) => {
     c = D[c][P[i % 8][Number(ch)]];
@@ -35,6 +39,9 @@ export function verhoeffValid(digits: string): boolean {
 }
 
 export function verhoeffCheckDigit(digits: string): number {
+  if (typeof digits !== "string" || !DIGITS.test(digits)) {
+    throw new TypeError(`expected ASCII digits only, got ${JSON.stringify(digits)}`);
+  }
   let c = 0;
   [...digits].reverse().forEach((ch, i) => {
     c = D[c][P[(i + 1) % 8][Number(ch)]];

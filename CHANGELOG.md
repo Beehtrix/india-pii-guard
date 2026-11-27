@@ -4,6 +4,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Fixed
+- Verhoeff check accepted letters as zeros (Ruby) and crashed (TypeScript) on non-digit input; both now return false, and the check-digit helper raises an error. An empty string is no longer reported as valid.
+
 ## [0.1.0] - 2026-11-28
 
 ### Added

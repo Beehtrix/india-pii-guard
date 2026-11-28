@@ -1,5 +1,5 @@
 {
-  "_note": "Shared conformance cases. The Ruby and TypeScript packages must both pass every case. All numbers are synthetic. 'unmasked' defaults to 'input' when omitted.",
+  "_note": "Purpose: Shared conformance cases. The Ruby and TypeScript packages must both pass every case. All numbers are synthetic. 'unmasked' defaults to 'input' when omitted.",
   "cases": [
     { "name": "empty string", "input": "", "masked": "" },
     { "name": "no pii", "input": "Loan of 500000 approved on 2026-11-28.", "masked": "Loan of 500000 approved on 2026-11-28." },

@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: GSTIN check character (15th character): calculation and validation.
+
 module IndiaPiiGuard
   # The GSTIN check character (15th character): a Luhn-style checksum in base 36.
   module GstinCheck

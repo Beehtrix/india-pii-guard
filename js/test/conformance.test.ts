@@ -1,3 +1,5 @@
+// Purpose: Runs every shared case in fixtures/cases.json against the TypeScript package.
+
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";

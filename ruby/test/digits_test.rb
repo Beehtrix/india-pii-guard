@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Tests the Indian-script digit conversion.
+
 require "minitest/autorun"
 require "india_pii_guard"
 

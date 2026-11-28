@@ -1,3 +1,5 @@
+// Purpose: GSTIN check character (15th character): calculation and validation.
+
 // The GSTIN check character (15th character): a Luhn-style checksum in base 36.
 const CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const FORMAT = /^[0-9A-Z]{15}$/;

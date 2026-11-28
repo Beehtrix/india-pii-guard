@@ -1,3 +1,5 @@
+<!-- Purpose: What the project is, the problem it solves, its current status and roadmap. -->
+
 # india-pii-guard: Overview
 
 ## In one line

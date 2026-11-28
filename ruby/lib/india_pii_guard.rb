@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Purpose: Public entry point of the gem: loads every part and defines IndiaPiiGuard.mask and
+#   IndiaPiiGuard.unmask.
+
 require_relative "india_pii_guard/version"
 require_relative "india_pii_guard/verhoeff"
 require_relative "india_pii_guard/gstin_check"

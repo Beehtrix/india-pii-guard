@@ -1,3 +1,6 @@
+// Purpose: Remembers which placeholder stands for which real value, and puts real values back on
+//   unmask.
+
 import type { Match } from "./detectors.js";
 
 const TOKEN = /\[[A-Z]+_\d+\]/g;

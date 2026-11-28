@@ -1,3 +1,5 @@
+<!-- Purpose: First stop for users: what the library does, how to install it and how to use it. -->
+
 # india-pii-guard
 
 [![CI](https://github.com/bhushan-naidu/india-pii-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/bhushan-naidu/india-pii-guard/actions/workflows/ci.yml)

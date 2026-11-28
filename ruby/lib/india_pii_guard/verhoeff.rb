@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Verhoeff checksum, used to validate the last digit of an Aadhaar number.
+
 module IndiaPiiGuard
   # Verhoeff checksum, used by Aadhaar for its last digit.
   # Checking it stops random 12-digit numbers (order IDs, amounts) from being masked.

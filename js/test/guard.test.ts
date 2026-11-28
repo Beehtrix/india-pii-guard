@@ -1,3 +1,5 @@
+// Purpose: Tests mask and unmask beyond the shared cases: vault reuse, counts, choosing detectors.
+
 import { expect, it } from "vitest";
 import { PAN, Vault, mask, verhoeffCheckDigit, verhoeffValid } from "../src/index.js";
 

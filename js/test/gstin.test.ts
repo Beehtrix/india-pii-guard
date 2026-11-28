@@ -1,3 +1,5 @@
+// Purpose: Tests the GSTIN check character.
+
 import { expect, it } from "vitest";
 import { gstinCheckChar, gstinValid } from "../src/index.js";
 

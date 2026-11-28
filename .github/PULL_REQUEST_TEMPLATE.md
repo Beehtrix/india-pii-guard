@@ -1,3 +1,5 @@
+<!-- Purpose: Checklist shown on every pull request: shared cases, both languages, changelog, synthetic data only. -->
+
 ## What and why
 
 ## Checklist

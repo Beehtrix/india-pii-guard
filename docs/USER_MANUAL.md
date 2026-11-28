@@ -1,3 +1,5 @@
+<!-- Purpose: Step-by-step guide to using the library in an application. -->
+
 # User Manual
 
 ## 1. Install

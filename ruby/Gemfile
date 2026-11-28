@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Development dependencies for the Ruby package (minitest and rake).
+
 source "https://rubygems.org"
 gemspec
 

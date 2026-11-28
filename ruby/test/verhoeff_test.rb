@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Tests the Verhoeff checksum, including rejection of non-digit input.
+
 require "minitest/autorun"
 require "india_pii_guard"
 

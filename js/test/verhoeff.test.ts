@@ -1,3 +1,5 @@
+// Purpose: Tests the Verhoeff checksum, including rejection of non-digit input.
+
 import { expect, it } from "vitest";
 import { verhoeffCheckDigit, verhoeffValid } from "../src/index.js";
 

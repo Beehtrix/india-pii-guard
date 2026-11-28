@@ -1,3 +1,5 @@
+<!-- Purpose: How the library works inside: the masking pipeline, each part, design decisions and limits. -->
+
 # Architecture
 
 ## The big picture

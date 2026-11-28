@@ -52,13 +52,14 @@ Planned next: Indian mobile numbers, IFSC, email addresses, bank account numbers
 
 ## Current status (28 November 2026)
 
-- Version 0.1 is built and tested: 25 Ruby tests and 26 TypeScript tests pass, including 21 shared cases.
-- Code lives in ~/oss/india-pii-guard. Public repository (to be published): github.com/bhushan-naidu/india-pii-guard.
-- Package names: india_pii_guard on RubyGems and india-pii-guard on npm. Both names were free on 28 November 2026.
+- Detectors: PAN, Aadhaar and GSTIN, including PDF and Word separators and the digits of nine Indian scripts.
+- Tests: 54 in Ruby and 54 in TypeScript, including 41 shared cases. CI runs on Ruby 3.2 to 3.4 and Node 20 to 24.
+- Repository: github.com/bhushan-naidu/india-pii-guard. Contributions are welcome.
+- Packages: india_pii_guard on RubyGems and india-pii-guard on npm, first release with v0.2.
 
 ## Roadmap
 
 - **v0.2:** Indian mobile number detector, then the first public release on RubyGems and npm.
-- **v0.3:** IFSC, GSTIN and email detectors.
+- **v0.3:** IFSC and email detectors. (GSTIN shipped early.)
 - **v0.4:** bank account numbers (only next to words like "account" or "a/c") and custom patterns.
 - **Later:** the masking layer inside Casefile and Atlas, so customer data stays out of their AI prompts.

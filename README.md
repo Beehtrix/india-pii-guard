@@ -1,5 +1,7 @@
 # india-pii-guard
 
+[![CI](https://github.com/bhushan-naidu/india-pii-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/bhushan-naidu/india-pii-guard/actions/workflows/ci.yml)
+
 **Mask Indian PII before text reaches an LLM, then put the real values back in the reply.**
 
 For Ruby and TypeScript/JavaScript. No dependencies, no network calls: the real values never leave your process.
@@ -33,6 +35,15 @@ Numbers written in Indian-script digits (Devanagari, Bengali, Gurmukhi, Gujarati
 All numbers in this repo are synthetic.
 
 ## Install
+
+The first release on RubyGems and npm is coming with v0.2. Until then, Ruby users can install from GitHub:
+
+```ruby
+# Gemfile (Ruby >= 3.2)
+gem "india_pii_guard", github: "bhushan-naidu/india-pii-guard", glob: "ruby/*.gemspec"
+```
+
+After the release:
 
 ```bash
 gem install india_pii_guard      # Ruby >= 3.2
@@ -105,7 +116,7 @@ This reduces exposure; it is not a compliance guarantee. It finds identifiers by
 
 ## Contributing
 
-New detectors and test cases are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are a good place to start.
+New detectors, test cases and bug reports are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md); issues labelled `good first issue` are a good place to start. Found real data slipping through? Please report it privately (see [SECURITY.md](SECURITY.md)).
 
 ## License
 

@@ -109,3 +109,45 @@ export const IFSC: Detector = {
 };
 
 export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC];
+
+/** The names users pass to `only` / `except`, for example ["aadhaar", "gstin", "pan", "phone", "email", "ifsc"]. */
+export const DETECTOR_NAMES: readonly string[] = ALL.map((d) => d.type.toLowerCase());
+
+export interface DetectorChoice {
+  /** Mask only these, by name (any case): ["pan", "aadhaar"]. */
+  only?: readonly string[];
+  /** Mask everything except these, by name (any case): ["gstin"]. */
+  except?: readonly string[];
+}
+
+/**
+ * Pick detectors by name. Every mistake throws, because a silently skipped
+ * detector means unmasked PII.
+ */
+export function chooseDetectors({ only, except }: DetectorChoice = {}): readonly Detector[] {
+  if (only && except) throw new TypeError("pass only or except, not both");
+  if (only) {
+    const wanted = resolve(only);
+    if (wanted.length === 0) {
+      throw new TypeError(`only must name at least one detector (available: ${DETECTOR_NAMES.join(", ")})`);
+    }
+    return ALL.filter((d) => wanted.includes(d));
+  }
+  if (except) {
+    const unwanted = resolve(except);
+    const left = ALL.filter((d) => !unwanted.includes(d));
+    if (left.length === 0) throw new TypeError("except leaves no detector, so nothing would be masked");
+    return left;
+  }
+  return ALL;
+}
+
+function resolve(names: readonly string[]): Detector[] {
+  return names.map((name) => {
+    const detector = ALL.find((d) => d.type.toLowerCase() === String(name).trim().toLowerCase());
+    if (!detector) {
+      throw new TypeError(`unknown detector ${JSON.stringify(name)} (available: ${DETECTOR_NAMES.join(", ")})`);
+    }
+    return detector;
+  });
+}

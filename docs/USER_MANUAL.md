@@ -98,16 +98,42 @@ Keep the vault where you keep the conversation: in memory, or in your own encryp
 
 ## 6. Choose which identifiers to mask
 
-By default every detector runs: AADHAAR, GSTIN and PAN. To run only some of them:
+By default every detector runs: aadhaar, gstin, pan, phone, email and ifsc. Choose by name, in any case.
+
+Mask only some identifiers:
 
 ```
-IndiaPiiGuard.mask(text, detectors: [IndiaPiiGuard::Detectors::PAN])
+IndiaPiiGuard.mask(text, only: [:pan, :aadhaar])
+mask(text, { only: ["pan", "aadhaar"] });
 ```
 
+Mask everything except some identifiers:
+
 ```
-import { mask, PAN } from "india-pii-guard";
-mask(text, { detectors: [PAN] });
+IndiaPiiGuard.mask(text, except: [:gstin])
+mask(text, { except: ["gstin"] });
 ```
+
+Set an app-wide default once. In Rails, put it in config/initializers/india_pii_guard.rb. A per-call only or except replaces it for that call.
+
+```
+IndiaPiiGuard.configure { |c| c.except = [:gstin] }
+```
+
+In TypeScript, create a guard once and reuse it:
+
+```
+const guard = createGuard({ except: ["gstin"] });
+guard.mask(text);
+```
+
+List the available names with IndiaPiiGuard::Detectors.names (Ruby) or DETECTOR_NAMES (TypeScript).
+
+Safety rules:
+
+- **A misspelt name is an error,** with the list of valid names. It is never silently skipped.
+- **only and except together are an error,** and so is a choice that leaves no detector.
+- **Turning GSTIN off still masks the PAN inside a GSTIN** while PAN is on.
 
 ## 7. What you get back
 

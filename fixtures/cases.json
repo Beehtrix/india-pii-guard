@@ -1,5 +1,5 @@
 {
-  "_note": "Purpose: Shared conformance cases. The Ruby and TypeScript packages must both pass every case. All numbers are synthetic. 'unmasked' defaults to 'input' when omitted.",
+  "_note": "Purpose: Shared conformance cases. The Ruby and TypeScript packages must both pass every case. All numbers are synthetic. 'unmasked' defaults to 'input' when omitted. 'options' (only / except) is passed to mask.",
   "cases": [
     { "name": "empty string", "input": "", "masked": "" },
     { "name": "no pii", "input": "Loan of 500000 approved on 2026-11-28.", "masked": "Loan of 500000 approved on 2026-11-28." },
@@ -78,6 +78,11 @@
     {"name": "ifsc needs a 0 as the 5th character", "input": "HDFC1001234", "masked": "HDFC1001234"},
     {"name": "ifsc glued to letters is ignored", "input": "XHDFC0001234", "masked": "XHDFC0001234"},
     {"name": "bank details record", "input": "Ravi, ravi@example.com, +91 98765 43210, IFSC HDFC0001234, PAN ABCPE1234F", "masked": "Ravi, [EMAIL_1], [PHONE_1], IFSC [IFSC_1], PAN [PAN_1]"},
+    {"name": "only pan", "input": "PAN ABCPE1234F, Aadhaar 234567890124", "options": {"only": ["pan"]}, "masked": "PAN [PAN_1], Aadhaar 234567890124"},
+    {"name": "except aadhaar", "input": "PAN ABCPE1234F, Aadhaar 234567890124", "options": {"except": ["aadhaar"]}, "masked": "PAN [PAN_1], Aadhaar 234567890124"},
+    {"name": "detector names are case-insensitive", "input": "PAN ABCPE1234F", "options": {"only": ["PAN"]}, "masked": "PAN [PAN_1]"},
+    {"name": "turning gstin off still hides the pan inside it", "input": "GSTIN 27ABCPE1234F1ZB", "options": {"except": ["gstin"]}, "masked": "GSTIN 27[PAN_1]1ZB"},
+    {"name": "only aadhaar leaves pan and gstin visible", "input": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB, Aadhaar 2345 6789 0124", "options": {"only": ["aadhaar"]}, "masked": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB, Aadhaar [AADHAAR_1]"},
 
     {
       "name": "mixed record",

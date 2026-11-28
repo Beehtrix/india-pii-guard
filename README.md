@@ -95,15 +95,28 @@ mask("PAN ABCPE1234F", { vault });
 mask("Is ABCPE1234F linked?", { vault }); // "Is [PAN_1] linked?"
 ```
 
-### Choose detectors
+### Choose what to mask
+
+Every detector runs by default. Pick by name with `only` or `except`:
 
 ```ruby
-IndiaPiiGuard.mask(text, detectors: [IndiaPiiGuard::Detectors::PAN])
+IndiaPiiGuard.mask(text, only: [:pan, :aadhaar])   # just these
+IndiaPiiGuard.mask(text, except: [:gstin])         # everything but these
+IndiaPiiGuard::Detectors.names  # => [:aadhaar, :gstin, :pan, :phone, :email, :ifsc]
+
+# App-wide default, for example in config/initializers/india_pii_guard.rb
+IndiaPiiGuard.configure { |c| c.except = [:gstin] }
 ```
 
 ```ts
-mask(text, { detectors: [PAN] });
+import { mask, createGuard, DETECTOR_NAMES } from "india-pii-guard";
+
+mask(text, { only: ["pan", "aadhaar"] });
+const guard = createGuard({ except: ["gstin"] }); // checked once, reuse everywhere
+guard.mask(text);
 ```
+
+A misspelt name raises an error instead of being skipped, so a typo can never silently turn masking off. Turning GSTIN off while PAN is on still masks the PAN inside a GSTIN.
 
 ## Design
 

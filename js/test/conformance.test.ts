@@ -11,6 +11,7 @@ interface Case {
   input: string;
   masked: string;
   unmasked?: string;
+  options?: { only?: string[]; except?: string[] };
   replies?: { reply: string; expected: string }[];
 }
 
@@ -20,7 +21,7 @@ const { cases } = JSON.parse(readFileSync(file, "utf8")) as { cases: Case[] };
 describe("conformance", () => {
   for (const c of cases) {
     it(c.name, () => {
-      const result = mask(c.input);
+      const result = mask(c.input, c.options ?? {});
       expect(result.text).toBe(c.masked);
       expect(unmask(result.text, result.vault)).toBe(c.unmasked ?? c.input);
       for (const r of c.replies ?? []) {

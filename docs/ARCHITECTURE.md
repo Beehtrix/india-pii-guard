@@ -117,7 +117,7 @@ india-pii-guard/
 
 Every behaviour is written once, as a case in fixtures/cases.json: the input, the expected masked text, and optionally the expected unmasked text and sample AI replies. Both test suites read the same file. A change that passes in Ruby but fails in TypeScript, or the other way round, fails CI and cannot be merged.
 
-The 21 cases today cover: text with no PII, single and repeated PANs, lower case, an invalid holder type, a PAN joined to other characters, Hindi text around a PAN, every Aadhaar format, a bad checksum, numbers starting with 0 or 1, a 13-digit number, the same Aadhaar in two formats, and a full customer record with AI replies.
+The 41 cases today cover: text with no PII, single and repeated PANs, lower case, an invalid holder type, a PAN next to letters or digits, Hindi text around a PAN, valid and invalid GSTINs, every Aadhaar format including PDF and Word separators, a bad checksum, numbers starting with 0 or 1, a 13-digit number, the same Aadhaar in two formats, Aadhaar numbers in four Indian scripts, and a full customer record with AI replies.
 
 ## Design decisions
 

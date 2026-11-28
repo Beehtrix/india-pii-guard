@@ -7,9 +7,23 @@ module IndiaPiiGuard
   Result = Struct.new(:text, :vault, :counts, keyword_init: true)
 
   class Guard
-    def initialize(detectors: Detectors::ALL)
-      @detectors = detectors
+    # only: / except: choose detectors by name, for example only: [:pan, :aadhaar].
+    # detectors: takes Detector objects, for custom detectors.
+    # With none of them, the IndiaPiiGuard.configure defaults apply (every detector, unless configured).
+    def initialize(detectors: nil, only: nil, except: nil)
+      raise ArgumentError, "pass detectors: or only:/except:, not both" if detectors && (only || except)
+
+      @detectors =
+        if detectors
+          detectors
+        elsif only || except
+          Detectors.choose(only: only, except: except)
+        else
+          IndiaPiiGuard.configuration.detectors
+        end
     end
+
+    attr_reader :detectors
 
     # Replace PII with placeholders like [PAN_1].
     # Pass the same vault for every message in a conversation.

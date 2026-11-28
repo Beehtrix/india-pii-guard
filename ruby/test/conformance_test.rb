@@ -12,7 +12,8 @@ class ConformanceTest < Minitest::Test
 
   CASES.each do |c|
     define_method("test_#{c["name"].gsub(/\W+/, "_")}") do
-      result = IndiaPiiGuard.mask(c["input"])
+      options = (c["options"] || {}).transform_keys(&:to_sym)
+      result = IndiaPiiGuard.mask(c["input"], **options)
       assert_equal c["masked"], result.text, "mask"
       assert_equal c.fetch("unmasked", c["input"]), IndiaPiiGuard.unmask(result.text, result.vault), "unmask"
 

@@ -6,6 +6,8 @@ labels: detector
 
 <!-- Purpose: Issue form for requesting a new identifier, or a new way of writing an existing one. -->
 
+<!-- Purpose: Issue form for requesting a new identifier, or a new way of writing an existing one. -->
+
 **Identifier:** for example IFSC, passport number, voter ID.
 
 **Format and rules:** length, character classes, any checksum, with a link to an official source if possible.

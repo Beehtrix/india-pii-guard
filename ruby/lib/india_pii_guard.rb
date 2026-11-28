@@ -8,6 +8,7 @@ require_relative "india_pii_guard/verhoeff"
 require_relative "india_pii_guard/gstin_check"
 require_relative "india_pii_guard/digits"
 require_relative "india_pii_guard/detectors"
+require_relative "india_pii_guard/configuration"
 require_relative "india_pii_guard/vault"
 require_relative "india_pii_guard/guard"
 
@@ -17,8 +18,9 @@ require_relative "india_pii_guard/guard"
 #   result.text                                   # => "PAN [PAN_1]"
 #   IndiaPiiGuard.unmask(llm_reply, result.vault) # real values back
 module IndiaPiiGuard
-  def self.mask(text, vault: Vault.new, detectors: Detectors::ALL)
-    Guard.new(detectors: detectors).mask(text, vault: vault)
+  # only: / except: choose detectors by name for this call, for example only: [:pan].
+  def self.mask(text, vault: Vault.new, detectors: nil, only: nil, except: nil)
+    Guard.new(detectors: detectors, only: only, except: except).mask(text, vault: vault)
   end
 
   def self.unmask(text, vault)

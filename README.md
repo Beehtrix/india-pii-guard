@@ -52,6 +52,11 @@ gem install india_pii_guard      # Ruby >= 3.2
 npm install india-pii-guard      # Node >= 20
 ```
 
+## Try it
+
+- **[Playground](https://bhushan-naidu.github.io/india-pii-guard/):** paste text in your browser and see exactly what an LLM would receive. Nothing leaves the page.
+- **[Examples](examples/):** a Ruby support-ticket summariser and a Node chat with Claude. Both run offline by default.
+
 ## Usage
 
 ### Ruby

@@ -17,3 +17,8 @@ js/README.md
 js/LICENSE
 
 .DS_Store
+
+# Built by npm run build:playground (copy of js/dist/index.js)
+playground/india-pii-guard.js
+examples/node/node_modules/
+examples/node/package-lock.json

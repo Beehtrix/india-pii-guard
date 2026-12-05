@@ -44,7 +44,8 @@
     "build": "tsup src/index.ts --format esm,cjs --clean && tsc -p tsconfig.build.json",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "prepack": "cp ../README.md ../LICENSE . && npm run build"
+    "prepack": "cp ../README.md ../LICENSE . && npm run build",
+    "build:playground": "npm run build && cp dist/index.js ../playground/india-pii-guard.js"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

@@ -87,6 +87,17 @@ Every file starts with a `Purpose:` line. In `fixtures/cases.json` it is the `_n
 | `js/tsconfig.json` | TypeScript compiler settings for type-checking the source and tests. |
 | `js/tsconfig.build.json` | TypeScript settings used only to generate the .d.ts type files for the published package. |
 
+### Examples and playground
+
+| File | Purpose |
+|---|---|
+| `examples/README.md` | How to run the examples, and what each one shows. |
+| `examples/ruby/summarize_ticket.rb` | Ruby example: mask a support ticket, send only the masked text to an LLM, and unmask the reply. |
+| `examples/node/chat.mjs` | Node example: a two-turn chat that keeps one vault for the whole conversation. |
+| `examples/node/package.json` | Installs the Anthropic SDK, only needed to run the Node example with --live. |
+| `playground/index.html` | Browser playground: paste text, choose detectors and see exactly what an LLM would receive. Runs fully in the browser. |
+| `playground/app.js` | Playground logic: runs the real library build in the browser and redraws on every keystroke. |
+
 ### GitHub and tooling
 
 | File | Purpose |
@@ -94,6 +105,7 @@ Every file starts with a `Purpose:` line. In `fixtures/cases.json` it is the `_n
 | `.editorconfig` | Editor settings (UTF-8, LF line endings, 2-space indent) so every contributor's editor formats files the same way. |
 | `.gitignore` | Files git should not track: installed dependencies, build output and packaged gems. |
 | `.github/workflows/ci.yml` | Runs the Ruby and TypeScript test suites on every push and pull request (Ruby 3.2 to 3.4, Node 20 to 24). |
+| `.github/workflows/pages.yml` | Publishes the browser playground to GitHub Pages on every push to main (public repo only). |
 | `.github/ISSUE_TEMPLATE/config.yml` | Sets up GitHub's New issue page and links to private reporting for real PII leaks. |
 | `.github/ISSUE_TEMPLATE/missed-or-wrong-mask.md` | Issue form for text that was not masked, or was masked when it should not have been. |
 | `.github/ISSUE_TEMPLATE/new-detector.md` | Issue form for requesting a new identifier, or a new way of writing an existing one. |

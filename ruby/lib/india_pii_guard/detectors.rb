@@ -86,5 +86,40 @@ module IndiaPiiGuard
     )
 
     ALL = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC].freeze
+    BY_NAME = ALL.to_h { |d| [d.type.downcase.to_sym, d] }.freeze
+
+    # The names users pass to only: / except:, for example [:aadhaar, :gstin, :pan, :phone, :email, :ifsc].
+    def self.names
+      BY_NAME.keys
+    end
+
+    # Pick detectors by name. Names can be symbols or strings in any case (:pan, "PAN").
+    # Every mistake raises, because a silently skipped detector means unmasked PII.
+    def self.choose(only: nil, except: nil)
+      raise ArgumentError, "pass only: or except:, not both" if only && except
+
+      if only
+        wanted = resolve(only)
+        raise ArgumentError, "only: must name at least one detector (available: #{names.join(", ")})" if wanted.empty?
+
+        ALL.select { |d| wanted.include?(d) }
+      elsif except
+        left = ALL - resolve(except)
+        raise ArgumentError, "except: leaves no detector, so nothing would be masked" if left.empty?
+
+        left
+      else
+        ALL
+      end
+    end
+
+    def self.resolve(list)
+      Array(list).map do |name|
+        BY_NAME.fetch(name.to_s.strip.downcase.to_sym) do
+          raise ArgumentError, "unknown detector #{name.inspect} (available: #{names.join(", ")})"
+        end
+      end
+    end
+    private_class_method :resolve
   end
 end

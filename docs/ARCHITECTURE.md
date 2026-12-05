@@ -111,6 +111,10 @@ The vault is the memory of the masking.
 - It stays inside your process. Never send it to the AI model and never log it, because it holds the real values.
 - Reusing one vault across many messages keeps the placeholders stable for a whole conversation.
 
+### Choosing detectors
+
+Each detector has a name taken from its type: aadhaar, gstin, pan, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
+
 ### Guard
 
 The guard runs the pipeline. It collects matches from every detector, keeps only non-overlapping ones (the earlier match wins, then the longer one), asks the vault for placeholders in reading order, and builds the masked text. It returns a result with three fields: **text**, **vault** and **counts** (how many of each type were found).

@@ -10,7 +10,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 - Indian mobile number detector (`[PHONE_1]`): 10 digits starting 6-9, with +91, 0091 or 0 prefixes and 5-5 or 3-3-4 spacing.
 - Email detector (`[EMAIL_1]`).
 - IFSC detector (`[IFSC_1]`).
-
+- Choose what to mask by name: `only:` / `except:` per call, `IndiaPiiGuard.configure` for app-wide defaults (Ruby), `createGuard` (TypeScript), and `Detectors.names` / `DETECTOR_NAMES`. Unknown names raise an error.
 - GSTIN detector with check-character validation (`[GSTIN_1]`).
 - Numbers written in Indian-script digits (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam) are detected. `unmask` restores them exactly as written.
 

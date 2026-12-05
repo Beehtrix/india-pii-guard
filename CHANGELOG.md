@@ -6,7 +6,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
-## [0.2.0] - 2026-12-06
+## [0.2.0] - 2026-12-05
 
 ### Added
 - Examples: Ruby ticket summariser, Node chat, and a real-LLM check (`llm_check.mjs`) that verifies no real value is sent and every placeholder survives. Offline by default; Groq, Claude or xAI Grok via `PII_GUARD_LLM` / `--llm`, with every LLM setting read from environment variables or `examples/.env`.

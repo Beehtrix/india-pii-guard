@@ -1,3 +1,6 @@
+# Purpose: Editor settings (UTF-8, LF line endings, 2-space indent) so every contributor's editor
+#   formats files the same way.
+
 root = true
 
 [*]

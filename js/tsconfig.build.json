@@ -1,3 +1,6 @@
+// Purpose: TypeScript settings used only to generate the .d.ts type files for the published
+//   package.
+
 {
   "extends": "./tsconfig.json",
   "compilerOptions": { "emitDeclarationOnly": true, "outDir": "dist", "rootDir": "src" },

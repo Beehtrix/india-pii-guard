@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Tests mask and unmask beyond the shared cases: vault reuse, counts, choosing detectors.
+
 require "minitest/autorun"
 require "india_pii_guard"
 

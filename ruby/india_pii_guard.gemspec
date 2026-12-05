@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Gem metadata published to RubyGems: name, version, files and Ruby version.
+
 require_relative "lib/india_pii_guard/version"
 
 Gem::Specification.new do |spec|

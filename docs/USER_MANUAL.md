@@ -1,3 +1,5 @@
+<!-- Purpose: Step-by-step guide to using the library in an application. -->
+
 # User Manual
 
 ## 1. Install
@@ -20,7 +22,11 @@ Node.js 20 or newer:
 npm install india-pii-guard
 ```
 
-The packages will be on RubyGems and npm from version 0.2. Until then, use the code from the repository.
+The packages will be on RubyGems and npm from version 0.2. Until then, Ruby users can install from GitHub:
+
+```
+gem "india_pii_guard", github: "bhushan-naidu/india-pii-guard", glob: "ruby/*.gemspec"
+```
 
 ## 2. Mask and unmask in Ruby
 
@@ -92,7 +98,7 @@ Keep the vault where you keep the conversation: in memory, or in your own encryp
 
 ## 6. Choose which identifiers to mask
 
-By default every detector runs. To run only some of them:
+By default every detector runs: AADHAAR, GSTIN and PAN. To run only some of them:
 
 ```
 IndiaPiiGuard.mask(text, detectors: [IndiaPiiGuard::Detectors::PAN])

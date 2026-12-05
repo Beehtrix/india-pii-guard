@@ -1,3 +1,5 @@
+// Purpose: Tests the Indian-script digit conversion.
+
 import { expect, it } from "vitest";
 import { toAsciiDigits } from "../src/index.js";
 

@@ -1,3 +1,6 @@
+// Purpose: Detector definitions (PAN, Aadhaar, GSTIN): the pattern for each identifier and the
+//   checks that reject look-alikes.
+
 import { gstinValid } from "./gstin.js";
 import { verhoeffValid } from "./verhoeff.js";
 

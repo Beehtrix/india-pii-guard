@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Purpose: Detector definitions (PAN, Aadhaar, GSTIN): the pattern for each identifier and the
+#   checks that reject look-alikes.
+
 module IndiaPiiGuard
   # One piece of PII found in the text. start/finish are character offsets.
   Match = Struct.new(:type, :value, :key, :start, :finish, keyword_init: true)

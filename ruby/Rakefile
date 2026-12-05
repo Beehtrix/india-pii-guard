@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Ruby tasks: rake test runs the tests, rake build builds the gem.
+
 require "rake/testtask"
 
 Rake::TestTask.new(:test) do |t|

@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Purpose: Remembers which placeholder stands for which real value, and puts real values back on
+#   unmask.
+
 module IndiaPiiGuard
   # Remembers which placeholder stands for which real value.
   # It never leaves your process: only the masked text goes to the LLM.

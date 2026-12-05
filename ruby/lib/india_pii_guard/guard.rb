@@ -1,5 +1,8 @@
 # frozen_string_literal: true
 
+# Purpose: The masking pipeline: scan, validate, resolve overlaps, assign placeholders and build the
+#   masked text.
+
 module IndiaPiiGuard
   Result = Struct.new(:text, :vault, :counts, keyword_init: true)
 

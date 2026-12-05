@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+# Purpose: Runs every shared case in fixtures/cases.json against the Ruby package.
+
 require "json"
 require "minitest/autorun"
 require "india_pii_guard"

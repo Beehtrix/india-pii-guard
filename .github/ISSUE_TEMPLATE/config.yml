@@ -1,0 +1,7 @@
+# Purpose: Sets up GitHub's New issue page and links to private reporting for real PII leaks.
+
+blank_issues_enabled: true
+contact_links:
+  - name: Report a privacy leak privately
+    url: https://github.com/bhushan-naidu/india-pii-guard/security/advisories/new
+    about: If real PII may be leaking, report it here instead of in a public issue.

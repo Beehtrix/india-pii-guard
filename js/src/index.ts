@@ -1,3 +1,5 @@
+// Purpose: Public entry point of the npm package: mask, unmask and everything users can import.
+
 import { ALL, scan, type Detector, type Match } from "./detectors.js";
 import { toAsciiDigits } from "./digits.js";
 import { Vault } from "./vault.js";

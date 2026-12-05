@@ -3,11 +3,13 @@
 //
 // Run from the repository root:
 //   (cd js && npm install && npm run build)       # build the library once
-//   node examples/node/chat.mjs                   # offline: a stand-in model, no account needed
-//   (cd examples/node && npm install)             # only for --live
-//   node examples/node/chat.mjs --live            # real call to Claude (`ant auth login` or ANTHROPIC_API_KEY)
+//   node examples/node/chat.mjs --llm offline     # offline stand-in, no account needed
+//   node examples/node/chat.mjs --llm groq        # needs the GROQ_* settings in examples/.env
+//   node examples/node/chat.mjs --llm claude      # needs `(cd examples/node && npm install)` and Claude credentials
+// Every LLM setting comes from environment variables: see examples/README.md.
 
 import { Vault, mask, unmask } from "../../js/dist/index.js"; // after the npm release: from "india-pii-guard"
+import { ask, describe, loadConfig } from "./llm.mjs";
 
 const SYSTEM_PROMPT =
   "You are a support assistant for a lending company. Answer in one or two sentences. " +
@@ -19,31 +21,6 @@ const userTurns = [
   "Can you update the number on ABCPE1234F to +91 91234 56789?",
 ];
 
-async function askClaude(history) {
-  const { default: Anthropic } = await import("@anthropic-ai/sdk");
-  const client = new Anthropic(); // ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN, or an `ant auth login` profile
-  try {
-    const response = await client.beta.messages.create({
-      model: "claude-opus-5-5",
-      max_tokens: 16000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default", // if the model declines, the API retries on a fallback model in the same call
-      system: SYSTEM_PROMPT,
-      messages: history,
-    });
-    if (response.stop_reason === "refusal") {
-      throw new Error(`The model declined: ${response.stop_details?.explanation ?? "no reason given"}`);
-    }
-    return response.content.flatMap((block) => (block.type === "text" ? [block.text] : [])).join("");
-  } catch (error) {
-    if (error instanceof Anthropic.AuthenticationError) {
-      throw new Error("No Claude credentials. Run `ant auth login` or set ANTHROPIC_API_KEY, or run without --live.");
-    }
-    if (error instanceof Anthropic.RateLimitError) throw new Error("Rate limited by the API. Try again in a minute.");
-    throw error;
-  }
-}
-
 // Offline stand-in: answers the way a model would, using only the placeholders it was shown.
 function standInModel(history) {
   const tokens = history.at(-1).content.match(/\[[A-Z]+_\d+\]/g) ?? [];
@@ -54,14 +31,15 @@ function standInModel(history) {
     : `Done: the number on ${pan} is now ${phone}.`;
 }
 
-const live = process.argv.includes("--live");
+const config = loadConfig();
+console.log(`Model: ${describe(config)}\n`);
 const vault = new Vault(); // one vault per conversation
 const history = []; // what the model sees: masked text only
 
 for (const turn of userTurns) {
-  const masked = mask(turn, { vault }).text;
+  const masked = mask(turn, { vault, ...config.detectors }).text;
   history.push({ role: "user", content: masked });
-  const reply = live ? await askClaude(history) : standInModel(history);
+  const reply = await ask(config, SYSTEM_PROMPT, history, standInModel);
   history.push({ role: "assistant", content: reply });
 
   console.log(`User (real):        ${turn}`);

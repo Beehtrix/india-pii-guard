@@ -91,10 +91,13 @@ Every file starts with a `Purpose:` line. In `fixtures/cases.json` it is the `_n
 
 | File | Purpose |
 |---|---|
-| `examples/README.md` | How to run the examples, and what each one shows. |
-| `examples/ruby/summarize_ticket.rb` | Ruby example: mask a support ticket, send only the masked text to an LLM, and unmask the reply. |
+| `examples/README.md` | How to run the examples, configure the LLM through environment variables, and test against a real model. |
+| `examples/ruby/summarize_ticket.rb` | Ruby example: mask a support ticket, send only the masked text to an LLM, and unmask the reply. Settings come from the environment. |
 | `examples/node/chat.mjs` | Node example: a two-turn chat that keeps one vault for the whole conversation. |
 | `examples/node/package.json` | Installs the Anthropic SDK, only needed to run the Node example with --live. |
+| `examples/.env.example` | Template for examples/.env, the local settings file (which LLM, model, keys). examples/.env is git-ignored. |
+| `examples/node/llm.mjs` | The LLM layer the Node examples share: reads which LLM and every setting from the environment, then calls Claude, Groq, xAI or the offline stand-in. |
+| `examples/node/llm_check.mjs` | Real-LLM check: sends realistic samples through mask, a real model and unmask, and verifies nothing real was sent and every placeholder survived. |
 | `playground/index.html` | Browser playground: paste text, choose detectors and see exactly what an LLM would receive. Runs fully in the browser. |
 | `playground/app.js` | Playground logic: runs the real library build in the browser and redraws on every keystroke. |
 

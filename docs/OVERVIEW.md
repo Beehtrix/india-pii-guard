@@ -55,7 +55,7 @@ Numbers written in the digits of nine Indian scripts, such as Devanagari (२३
 
 Planned next: bank account numbers, and your own patterns such as policy, proposal or loan numbers.
 
-## Current status (version 0.2, 6 December 2026)
+## Current status (version 0.2, 5 December 2026)
 
 - Detectors: PAN, Aadhaar, GSTIN, Indian mobile, email and IFSC, including PDF and Word separators and the digits of nine Indian scripts. Users choose which run with only or except.
 - Tests: 89 in Ruby and 86 in TypeScript, including 68 shared cases. CI runs on Ruby 3.2 to 3.4 and Node 20 to 24.

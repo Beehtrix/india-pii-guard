@@ -2,7 +2,7 @@ import { ALL, scan, type Detector, type Match } from "./detectors.js";
 import { toAsciiDigits } from "./digits.js";
 import { Vault } from "./vault.js";
 
-export { PAN, AADHAAR, GSTIN, ALL, type Detector, type Match } from "./detectors.js";
+export { PAN, AADHAAR, GSTIN, PHONE, EMAIL, IFSC, ALL, type Detector, type Match } from "./detectors.js";
 export { gstinValid, gstinCheckChar } from "./gstin.js";
 export { Vault } from "./vault.js";
 export { verhoeffValid, verhoeffCheckDigit } from "./verhoeff.js";

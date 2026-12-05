@@ -63,6 +63,23 @@ Format: 12 digits, written as 234567890124, 2345 6789 0124 or 2345-6789-0124.
 - The number must not be part of a longer number, so a 13-digit transaction ID is ignored.
 - The last digit must pass the Verhoeff checksum. This check stops random 12-digit numbers, such as order IDs, from being masked.
 
+### Phone detector
+
+Format: an Indian mobile number, 10 digits starting with 6 to 9, written as 9876543210, 98765 43210 or 987 654 3210, optionally after +91, 0091, "91 " or a leading 0.
+
+- The number must not be part of a longer number, so an 11-digit or 13-digit ID is ignored.
+- A bare 91 with no separator is not taken as a prefix, because 91 plus 10 digits is 12 digits and could be an Aadhaar number.
+- Mobile numbers have no checksum, so any 10-digit number starting 6 to 9 is masked, including some order or policy numbers. Users who need those visible can turn the detector off with except: phone.
+- The key is the last 10 digits, so +91 98765 43210 and 9876543210 share one placeholder.
+
+### Email detector
+
+Format: a local part, @, then a domain with at least one dot and an ending of two or more letters. The key is lower case, so RAVI@EXAMPLE.COM and ravi@example.com share one placeholder. An email that starts with a phone number or PAN is masked as one email, because the longer match wins.
+
+### IFSC detector
+
+Format: a 4-letter bank code, the digit 0, then a 6-character branch code, for example HDFC0001234. An IFSC is not personal on its own, but next to an account number it identifies one bank branch, so it is masked by default.
+
 ### GSTIN detector
 
 Format: 2-digit state code, then the holder's PAN, then an entity number, the letter Z and a check character, for example 27ABCPE1234F1ZB.

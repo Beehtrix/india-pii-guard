@@ -5,10 +5,15 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+- Indian mobile number detector (`[PHONE_1]`): 10 digits starting 6-9, with +91, 0091 or 0 prefixes and 5-5 or 3-3-4 spacing.
+- Email detector (`[EMAIL_1]`).
+- IFSC detector (`[IFSC_1]`).
+
 - GSTIN detector with check-character validation (`[GSTIN_1]`).
 - Numbers written in Indian-script digits (Devanagari, Bengali, Gurmukhi, Gujarati, Odia, Tamil, Telugu, Kannada, Malayalam) are detected. `unmask` restores them exactly as written.
 
 ### Changed
+- When two detectors match exactly the same text, the one listed first wins in Ruby too, matching TypeScript.
 - PAN is now masked when digits touch it (inside a GSTIN, or glued to a number in a bad export). Only letters next to it stop a match. Previously every GSTIN leaked the PAN inside it.
 
 ### Fixed

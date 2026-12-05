@@ -78,4 +78,34 @@ export const GSTIN: Detector = {
   normalize: (v) => v.toUpperCase(),
 };
 
-export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN];
+/**
+ * Indian mobile: 10 digits starting 6-9, written as 9876543210, 98765 43210 or 987 654 3210,
+ * optionally after +91, 0091, "91 " / "91-" or a leading 0. There is no checksum, so any
+ * such 10-digit number is masked; leave it out with except: ["phone"] if that is too broad.
+ * A bare "91" with no separator is not accepted, because "91" + 10 digits is also 12 digits
+ * and could be an Aadhaar number.
+ */
+export const PHONE: Detector = {
+  type: "PHONE",
+  pattern: /(?<![\d+])(?:(?:\+91|0091|91)[ -]?(?=[6-9])|0(?=[6-9]))?(?<!\d91)[6-9](?:\d{9}|\d{4}[ -]\d{5}|\d{2}[ -]\d{3}[ -]\d{4})(?!\d)/g,
+  normalize: (v) => v.replace(/\D/g, "").slice(-10),
+};
+
+/** Email: local part, @, a domain with at least one dot and a 2+ letter ending. */
+export const EMAIL: Detector = {
+  type: "EMAIL",
+  pattern: /(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}(?![A-Za-z0-9-])/g,
+  normalize: (v) => v.toLowerCase(),
+};
+
+/**
+ * IFSC: 4-letter bank code, a 0, then a 6-character branch code, for example HDFC0001234.
+ * Not personal on its own, but next to an account number it points to one bank branch.
+ */
+export const IFSC: Detector = {
+  type: "IFSC",
+  pattern: /(?<![A-Za-z0-9])[A-Z]{4}0[A-Z0-9]{6}(?![A-Za-z0-9])/gi,
+  normalize: (v) => v.toUpperCase(),
+};
+
+export const ALL: readonly Detector[] = [AADHAAR, GSTIN, PAN, PHONE, EMAIL, IFSC];

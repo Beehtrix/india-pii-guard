@@ -47,10 +47,13 @@ Final answer:  Verified ABCPE1234F against 9876 5432 1012.
 - **PAN**, for example ABCPE1234F (version 0.1).
 - **Aadhaar**, for example 2345 6789 0124, written with spaces, hyphens or neither, including the invisible non-breaking spaces in text copied from PDFs (version 0.1).
 - **GSTIN**, for example 27ABCPE1234F1ZB (unreleased). A GSTIN contains the holder's PAN, so it is always masked.
+- **Indian mobile numbers**, for example +91 98765 43210 (unreleased).
+- **Email addresses** (unreleased).
+- **IFSC codes**, for example HDFC0001234 (unreleased).
 
 Numbers written in the digits of nine Indian scripts, such as Devanagari (२३४५) or Tamil (௨௩௪௫), are detected too.
 
-Planned next: Indian mobile numbers, IFSC, email addresses, bank account numbers, and your own patterns such as policy, proposal or loan numbers.
+Planned next: bank account numbers, and your own patterns such as policy, proposal or loan numbers.
 
 ## Current status (28 November 2026)
 

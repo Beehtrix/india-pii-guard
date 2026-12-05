@@ -34,9 +34,12 @@ module IndiaPiiGuard
     private
 
     # When two detectors claim overlapping text, the earlier and then longer match wins.
+    # A full tie goes to the detector listed first, the same as in TypeScript, whose sort is stable.
     def pick_non_overlapping(matches)
       matches
-        .sort_by { |m| [m.start, -(m.finish - m.start)] }
+        .each_with_index
+        .sort_by { |m, i| [m.start, -(m.finish - m.start), i] }
+        .map(&:first)
         .each_with_object([]) do |m, kept|
           kept << m if kept.empty? || m.start >= kept.last.finish
         end

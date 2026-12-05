@@ -22,11 +22,6 @@ Node.js 20 or newer:
 npm install india-pii-guard
 ```
 
-The packages will be on RubyGems and npm from version 0.2. Until then, Ruby users can install from GitHub:
-
-```
-gem "india_pii_guard", github: "bhushan-naidu/india-pii-guard", glob: "ruby/*.gemspec"
-```
 
 ## 2. Mask and unmask in Ruby
 

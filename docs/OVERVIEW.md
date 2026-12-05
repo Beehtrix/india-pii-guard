@@ -46,25 +46,26 @@ Final answer:  Verified ABCPE1234F against 9876 5432 1012.
 
 - **PAN**, for example ABCPE1234F (version 0.1).
 - **Aadhaar**, for example 2345 6789 0124, written with spaces, hyphens or neither, including the invisible non-breaking spaces in text copied from PDFs (version 0.1).
-- **GSTIN**, for example 27ABCPE1234F1ZB (unreleased). A GSTIN contains the holder's PAN, so it is always masked.
-- **Indian mobile numbers**, for example +91 98765 43210 (unreleased).
-- **Email addresses** (unreleased).
-- **IFSC codes**, for example HDFC0001234 (unreleased).
+- **GSTIN**, for example 27ABCPE1234F1ZB (version 0.2). A GSTIN contains the holder's PAN, so it is always masked.
+- **Indian mobile numbers**, for example +91 98765 43210 (version 0.2).
+- **Email addresses** (version 0.2).
+- **IFSC codes**, for example HDFC0001234 (version 0.2).
 
 Numbers written in the digits of nine Indian scripts, such as Devanagari (२३४५) or Tamil (௨௩௪௫), are detected too.
 
 Planned next: bank account numbers, and your own patterns such as policy, proposal or loan numbers.
 
-## Current status (28 November 2026)
+## Current status (version 0.2, 6 December 2026)
 
-- Detectors: PAN, Aadhaar and GSTIN, including PDF and Word separators and the digits of nine Indian scripts.
-- Tests: 54 in Ruby and 54 in TypeScript, including 41 shared cases. CI runs on Ruby 3.2 to 3.4 and Node 20 to 24.
+- Detectors: PAN, Aadhaar, GSTIN, Indian mobile, email and IFSC, including PDF and Word separators and the digits of nine Indian scripts. Users choose which run with only or except.
+- Tests: 89 in Ruby and 86 in TypeScript, including 68 shared cases. CI runs on Ruby 3.2 to 3.4 and Node 20 to 24.
+- Tested end to end on a real LLM (Groq, openai/gpt-oss-120b): 5 of 5 samples passed, 16 of 16 placeholders kept, no real values sent.
+- Packages: india_pii_guard on RubyGems and india-pii-guard on npm.
 - Repository: github.com/bhushan-naidu/india-pii-guard. Contributions are welcome.
-- Packages: india_pii_guard on RubyGems and india-pii-guard on npm, first release with v0.2.
 
 ## Roadmap
 
-- **v0.2:** Indian mobile number detector, then the first public release on RubyGems and npm.
-- **v0.3:** IFSC and email detectors. (GSTIN shipped early.)
-- **v0.4:** bank account numbers (only next to words like "account" or "a/c") and custom patterns.
+- **v0.2 (released):** six detectors, choosing detectors by name, examples for any LLM, and the browser playground.
+- **v0.3:** bank account numbers (only next to words like "account" or "a/c") and custom patterns such as policy, proposal or loan numbers.
+- **v0.4:** passport and voter ID numbers.
 - **Later:** the masking layer inside Casefile and Atlas, so customer data stays out of their AI prompts.

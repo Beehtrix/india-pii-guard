@@ -6,7 +6,7 @@ Thanks for helping. Small, focused pull requests are easiest to review.
 
 ## Project map
 
-Every file starts with a `Purpose:` line (in `fixtures/cases.json` it is the `_note` field). The same list, grouped:
+Every file starts with a `Purpose:` line. In `fixtures/cases.json` it is the `_note` field, and in the issue templates it is the `about:` line, which GitHub shows in the template chooser. The same list, grouped:
 
 ### Start here
 

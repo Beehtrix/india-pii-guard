@@ -7,7 +7,7 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
-- Examples: Ruby ticket summariser and Node chat, offline by default, `--live` for Claude.
+- Examples: Ruby ticket summariser, Node chat, and a real-LLM check (`llm_check.mjs`) that verifies no real value is sent and every placeholder survives. Offline by default; Groq, Claude or xAI Grok via `PII_GUARD_LLM` / `--llm`, with every LLM setting read from environment variables or `examples/.env`.
 - Browser playground (`playground/`), deployed to GitHub Pages.
 - Indian mobile number detector (`[PHONE_1]`): 10 digits starting 6-9, with +91, 0091 or 0 prefixes and 5-5 or 3-3-4 spacing.
 - Email detector (`[EMAIL_1]`).

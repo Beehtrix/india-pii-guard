@@ -25,10 +25,10 @@ Teams in lending, insurance, payments and healthcare want to use LLMs on custome
 |---|---|---|---|
 | PAN | `ABCPE1234F` | 4th letter must be a valid holder type; must not be part of a longer word (digits next to it are fine) | ✅ v0.1 |
 | Aadhaar | `2345 6789 0124` | First digit 2–9, Verhoeff checksum must pass, consistent separators (spaces of any kind, hyphens or dashes) | ✅ v0.1 |
-| Indian mobile | `+91 98765 43210` | 10 digits starting 6–9, not part of a longer number; +91, 0091 or 0 prefix. No checksum exists, so any such number is masked | ✅ unreleased |
-| IFSC | `HDFC0001234` | 4 letters, a 0, then 6 letters or digits; not part of a longer word | ✅ unreleased |
-| GSTIN | `27ABCPE1234F1ZB` | Check character must be valid; if it isn't, the PAN inside is still masked | ✅ unreleased |
-| Email | `name@example.com` | Domain must have a dot and a 2+ letter ending | ✅ unreleased |
+| Indian mobile | `+91 98765 43210` | 10 digits starting 6–9, not part of a longer number; +91, 0091 or 0 prefix. No checksum exists, so any such number is masked | ✅ v0.2 |
+| IFSC | `HDFC0001234` | 4 letters, a 0, then 6 letters or digits; not part of a longer word | ✅ v0.2 |
+| GSTIN | `27ABCPE1234F1ZB` | Check character must be valid; if it isn't, the PAN inside is still masked | ✅ v0.2 |
+| Email | `name@example.com` | Domain must have a dot and a 2+ letter ending | ✅ v0.2 |
 | Bank account | `123456789012` | | 🗓️ planned |
 | Your own patterns | policy, proposal or loan numbers | | 🗓️ planned |
 
@@ -38,24 +38,17 @@ All numbers in this repo are synthetic.
 
 ## Install
 
-The first release on RubyGems and npm is coming with v0.2. Until then, Ruby users can install from GitHub:
-
-```ruby
-# Gemfile (Ruby >= 3.2)
-gem "india_pii_guard", github: "bhushan-naidu/india-pii-guard", glob: "ruby/*.gemspec"
-```
-
-After the release:
-
 ```bash
 gem install india_pii_guard      # Ruby >= 3.2
 npm install india-pii-guard      # Node >= 20
 ```
 
+Or in a Gemfile: `gem "india_pii_guard"`.
+
 ## Try it
 
 - **[Playground](https://bhushan-naidu.github.io/india-pii-guard/):** paste text in your browser and see exactly what an LLM would receive. Nothing leaves the page.
-- **[Examples](examples/):** a Ruby support-ticket summariser and a Node chat with Claude. Both run offline by default.
+- **[Examples](examples/):** a Ruby support-ticket summariser, a Node chat, and a check that runs realistic samples through a real LLM. They work with any LLM you configure (Claude, Groq or xAI Grok) or offline.
 
 ## Usage
 

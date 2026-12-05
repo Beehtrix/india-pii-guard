@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Purpose: Browser playground: paste text, choose detectors and see exactly what an LLM would receive. Runs fully in the browser. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PII Guard Playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for developers, calm and exact
+   IDEA a redaction desk: the original on one side, the copy the model is allowed to see on the other
+   PICTURE the live masked copy, each placeholder as a rose seal, beside the editable original
+   COLOUR plum-black ground in both themes, white ink, rose seals, dusk for quiet labels
+   TYPE Inter Tight 300 for the title and figures, Inter for text, JetBrains Mono for the text panes
+   LAYOUT laptop: detector row, then two equal panes; below, vault and round trip side by side. Phone: stacked */
+:root{color-scheme:dark;--bg:#1a0f1f;--panel:#24162b;--line:#3a2742;--ink:#fbf6fc;--quiet:#b3a3c6;--dusk:#8f7aa8;--rose:#ff8fa3;--roseInk:#2a0d16}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font:300 clamp(32px,4.4vw,48px)/1.05 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1 b{font-weight:600}
+.lede{color:var(--quiet);margin:8px 0 0;max-width:60ch}
+.figs{display:flex;gap:28px}
+.fig{text-align:right}
+.fig strong{display:block;font:300 clamp(30px,3.6vw,44px)/1 "Inter Tight",Inter,sans-serif;color:var(--rose)}
+.fig span{color:var(--dusk);font-size:13px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0 16px}
+.bar .lab{color:var(--dusk);font-size:14px;margin-right:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer;user-select:none}
+.chip input{accent-color:var(--rose);width:18px;height:18px;margin:0}
+.chip:has(input:checked){border-color:var(--rose)}
+.chip:focus-within{outline:2px solid var(--rose);outline-offset:2px}
+select,button{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:500 15px Inter,sans-serif;padding:0 14px;cursor:pointer}
+button:hover,select:hover{border-color:var(--dusk)}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.panes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pane{background:var(--panel);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+.pane h2{font:600 15px Inter,sans-serif;margin:0;padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px}
+.pane h2 small{color:var(--dusk);font-weight:400;font-size:13px}
+textarea,.out{font:15px/1.7 "JetBrains Mono",ui-monospace,monospace;color:var(--ink);background:transparent;border:0;padding:16px;margin:0;width:100%;min-height:300px;flex:1;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere}
+.out mark{background:var(--rose);color:var(--roseInk);border-radius:6px;padding:1px 6px;font-weight:600;transition:background .3s}
+.out mark.new{animation:seal .5s ease-out}
+@keyframes seal{from{background:#fff}}
+.note{color:var(--dusk);font-size:13px;margin:12px 0 0}
+.lower{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dusk);font-weight:500;font-size:13px}
+td code{font:14px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+td .tok{color:var(--rose);white-space:nowrap}
+.empty{color:var(--dusk);padding:16px}
+.warn{color:var(--rose);padding:16px}
+.round textarea{min-height:120px;border-bottom:1px solid var(--line)}
+.round .out{min-height:120px}
+.step{color:var(--dusk);font-size:13px;padding:10px 16px 0}
+footer{color:var(--dusk);font-size:14px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--ink)}
+@media(max-width:760px){.panes,.lower{grid-template-columns:minmax(0,1fr)}.figs{gap:20px}.fig{text-align:left}textarea,.out{min-height:200px}}
+@media(prefers-reduced-motion:reduce){.out mark.new{animation:none}}
+</style>
+</head>
+<body>
+<main class="band"><div class="wrap">
+  <header>
+    <div>
+      <h1><b>india-pii-guard</b> playground</h1>
+      <p class="lede">Type or paste text with Indian PII. The right pane is exactly what an LLM would receive. Everything runs in your browser; nothing is sent anywhere.</p>
+    </div>
+    <div class="figs" aria-live="polite">
+      <div class="fig"><strong id="nFound">0</strong><span>values masked</span></div>
+      <div class="fig"><strong id="nTypes">0</strong><span>kinds found</span></div>
+    </div>
+  </header>
+
+  <div class="bar" id="detectors"><span class="lab">Mask</span></div>
+
+  <div class="panes">
+    <section class="pane">
+      <h2>Your text <select id="preset" aria-label="Load an example"></select></h2>
+      <textarea id="input" spellcheck="false" aria-label="Text to mask"></textarea>
+    </section>
+    <section class="pane">
+      <h2>What the LLM sees <button id="copy" type="button">Copy</button></h2>
+      <div class="out" id="masked" aria-live="polite"></div>
+    </section>
+  </div>
+  <p class="note">All examples are synthetic: no number here belongs to a real person.</p>
+
+  <div class="lower">
+    <section class="pane">
+      <h2>Vault <small>stays on your side, never in the prompt</small></h2>
+      <div class="scroll" id="vault"></div>
+    </section>
+    <section class="pane round">
+      <h2>Round trip <small>edit the model's reply</small></h2>
+      <p class="step">1. A reply from the model, using placeholders</p>
+      <textarea id="reply" spellcheck="false" aria-label="Model reply with placeholders"></textarea>
+      <p class="step">2. What your user sees after unmask</p>
+      <div class="out" id="unmasked" aria-live="polite"></div>
+    </section>
+  </div>
+</div></main>
+
+<footer class="band"><div class="wrap" style="display:contents">
+  <span>PAN, Aadhaar, GSTIN, Indian mobile, email and IFSC, including PDF spacing and nine Indian scripts' digits.</span>
+  <a href="https://github.com/bhushan-naidu/india-pii-guard">github.com/bhushan-naidu/india-pii-guard</a>
+</div></footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

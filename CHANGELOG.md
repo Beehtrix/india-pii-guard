@@ -7,6 +7,8 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 ## [Unreleased]
 
 ### Added
+- Examples: Ruby ticket summariser and Node chat, offline by default, `--live` for Claude.
+- Browser playground (`playground/`), deployed to GitHub Pages.
 - Indian mobile number detector (`[PHONE_1]`): 10 digits starting 6-9, with +91, 0091 or 0 prefixes and 5-5 or 3-3-4 spacing.
 - Email detector (`[EMAIL_1]`).
 - IFSC detector (`[IFSC_1]`).

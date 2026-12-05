@@ -1,0 +1,9 @@
+{
+  "name": "india-pii-guard-examples",
+  "private": true,
+  "type": "module",
+  "description": "Only needed for --live: installs the Anthropic SDK.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "*"
+  }
+}

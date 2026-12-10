@@ -27,6 +27,7 @@ Teams in lending, insurance, payments and healthcare want to use LLMs on custome
 | Aadhaar | `2345 6789 0124` | First digit 2–9, Verhoeff checksum must pass, consistent separators (spaces of any kind, hyphens or dashes) | ✅ v0.1 |
 | Indian mobile | `+91 98765 43210` | 10 digits starting 6–9, not part of a longer number; +91, 0091 or 0 prefix. No checksum exists, so any such number is masked | ✅ v0.2 |
 | IFSC | `HDFC0001234` | 4 letters, a 0, then 6 letters or digits; not part of a longer word | ✅ v0.2 |
+| Passport | `K1234567` | One capital letter and 7 digits that stands alone; lower case, extra digits or letters next to it are ignored | ✅ next |
 | GSTIN | `27ABCPE1234F1ZB` | Check character must be valid; if it isn't, the PAN inside is still masked | ✅ v0.2 |
 | Email | `name@example.com` | Domain must have a dot and a 2+ letter ending | ✅ v0.2 |
 | Bank account | `123456789012` | | 🗓️ planned |

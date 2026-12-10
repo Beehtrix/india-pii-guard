@@ -92,6 +92,14 @@
         { "reply": "Verified [PAN_1] against [AADHAAR_1].", "expected": "Verified ABCPE1234F against 9876 5432 1012." },
         { "reply": "Unknown [PAN_9] stays as is.", "expected": "Unknown [PAN_9] stays as is." }
       ]
-    }
+    },
+    {"name": "passport", "input": "Passport K1234567 issued", "masked": "Passport [PASSPORT_1] issued"},
+    {"name": "passport with other PII", "input": "PAN ABCPE1234F, passport K1234567", "masked": "PAN [PAN_1], passport [PASSPORT_1]"},
+    {"name": "passport is capital-only, so a lower-case code is ignored", "input": "k1234567", "masked": "k1234567"},
+    {"name": "eight digits after the letter is not a passport", "input": "K12345678", "masked": "K12345678"},
+    {"name": "two letters before the digits is not a passport", "input": "KL1234567", "masked": "KL1234567"},
+    {"name": "six digits after the letter is not a passport", "input": "K123456", "masked": "K123456"},
+    {"name": "a trailing letter is not a passport", "input": "K1234567A", "masked": "K1234567A"},
+    {"name": "passport glued to a product code is ignored", "input": "SKUK1234567", "masked": "SKUK1234567"}
   ]
 }

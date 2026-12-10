@@ -5,7 +5,7 @@ import { expect, it } from "vitest";
 import { DETECTOR_NAMES, PAN, chooseDetectors, createGuard, mask } from "../src/index.js";
 
 it("lists the detector names", () => {
-  expect(DETECTOR_NAMES).toEqual(["aadhaar", "gstin", "pan", "phone", "email", "ifsc"]);
+  expect(DETECTOR_NAMES).toEqual(["aadhaar", "gstin", "pan", "passport", "phone", "email", "ifsc"]);
 });
 
 it("accepts names in any case", () => {
@@ -13,7 +13,7 @@ it("accepts names in any case", () => {
 });
 
 it("throws on an unknown name, listing the valid ones", () => {
-  expect(() => mask("x", { only: ["pann"] })).toThrow(/"pann".*aadhaar, gstin, pan, phone, email, ifsc/);
+  expect(() => mask("x", { only: ["pann"] })).toThrow(/"pann".*aadhaar, gstin, pan, passport, phone, email, ifsc/);
 });
 
 it("throws on invalid choices", () => {

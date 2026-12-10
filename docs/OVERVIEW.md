@@ -50,6 +50,7 @@ Final answer:  Verified ABCPE1234F against 9876 5432 1012.
 - **Indian mobile numbers**, for example +91 98765 43210 (version 0.2).
 - **Email addresses** (version 0.2).
 - **IFSC codes**, for example HDFC0001234 (version 0.2).
+- **Passport numbers**, for example K1234567: one capital letter and 7 digits that stands alone (unreleased).
 
 Numbers written in the digits of nine Indian scripts, such as Devanagari (२३४५) or Tamil (௨௩௪௫), are detected too.
 
@@ -57,7 +58,7 @@ Planned next: bank account numbers, and your own patterns such as policy, propos
 
 ## Current status (version 0.2, 5 December 2026)
 
-- Detectors: PAN, Aadhaar, GSTIN, Indian mobile, email and IFSC, including PDF and Word separators and the digits of nine Indian scripts. Users choose which run with only or except.
+- Detectors: PAN, Aadhaar, GSTIN, passport, Indian mobile, email and IFSC, including PDF and Word separators and the digits of nine Indian scripts. Users choose which run with only or except.
 - Tests: 89 in Ruby and 86 in TypeScript, including 68 shared cases. CI runs on Ruby 3.2 to 3.4 and Node 20 to 24.
 - Tested end to end on a real LLM (Groq, openai/gpt-oss-120b): 5 of 5 samples passed, 16 of 16 placeholders kept, no real values sent.
 - Packages: india_pii_guard on RubyGems and india-pii-guard on npm.

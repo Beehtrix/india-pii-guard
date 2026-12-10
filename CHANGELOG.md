@@ -6,6 +6,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- Passport detector (`[PASSPORT_1]`): one capital letter and 7 digits that stands alone, so product codes such as `K12345678`, `KL1234567` and `k1234567` are left alone (issue #13).
+
 ## [0.2.0] - 2026-12-05
 
 ### Added

@@ -11,7 +11,7 @@ class DetectorChoiceTest < Minitest::Test
   end
 
   def test_names
-    assert_equal %i[aadhaar gstin pan phone email ifsc], IndiaPiiGuard::Detectors.names
+    assert_equal %i[aadhaar gstin pan passport phone email ifsc], IndiaPiiGuard::Detectors.names
   end
 
   def test_symbols_and_strings_in_any_case
@@ -22,7 +22,7 @@ class DetectorChoiceTest < Minitest::Test
   def test_unknown_name_raises_with_the_valid_names
     error = assert_raises(ArgumentError) { IndiaPiiGuard.mask("x", only: [:pann]) }
     assert_includes error.message, ":pann"
-    assert_includes error.message, "aadhaar, gstin, pan, phone, email, ifsc"
+    assert_includes error.message, "aadhaar, gstin, pan, passport, phone, email, ifsc"
   end
 
   def test_invalid_choices_raise

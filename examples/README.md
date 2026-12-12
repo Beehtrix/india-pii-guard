@@ -10,6 +10,7 @@ Each example masks synthetic customer text, sends **only the masked text** to an
 | [`node/chat.mjs`](node/chat.mjs) | A conversation: one vault for every turn, so the same PAN or phone number keeps the same placeholder |
 | [`node/llm_check.mjs`](node/llm_check.mjs) | **Real-LLM check:** sends 5 realistic samples through a real model and verifies that no real value was sent and every placeholder came back. Exits with an error if one did not |
 | [`node/llm.mjs`](node/llm.mjs) | The LLM layer the Node examples share: reads every setting from the environment |
+| [`article/`](article/) | The complete example from the Medium article, in Node and Ruby: installs the library from npm or RubyGems and works with any OpenAI-compatible API. Run it with no settings to see exactly what would be sent. Its own run steps are at the top of each file |
 
 ## Run offline
 

@@ -6,6 +6,9 @@ All notable changes are listed here. The format follows [Keep a Changelog](https
 
 ## [Unreleased]
 
+### Added
+- `examples/article/`: the complete support-ticket example from the launch article, in Node and Ruby, checked by CI on every pull request.
+
 ## [0.2.0] - 2026-12-05
 
 ### Added

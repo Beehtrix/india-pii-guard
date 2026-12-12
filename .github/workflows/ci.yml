@@ -1,5 +1,5 @@
 # Purpose: Runs the Ruby and TypeScript test suites on every push and pull request (Ruby 3.2 to 3.4,
-#   Node 20 to 24).
+#   Node 20 to 24), and checks that the article example still runs and sends no real values.
 
 name: CI
 
@@ -28,6 +28,11 @@ jobs:
           bundler-cache: true
           working-directory: ruby
       - run: bundle exec rake test
+      - name: Article example runs and sends no real values
+        run: |
+          ruby -Ilib ../examples/article/ticket.rb | tee ../article-rb.txt
+          grep -q '\[PAN_1\]' ../article-rb.txt
+          ! grep -E 'ABCPE1234F|2345 6789 0124|HDFC0001234|98765 43210|priya\.s@example\.com' ../article-rb.txt
 
   js:
     runs-on: ubuntu-latest
@@ -48,3 +53,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Article example runs and sends no real values
+        working-directory: examples/article
+        run: |
+          npm install --no-save --no-package-lock ../../js
+          node ticket.mjs | tee ../../article-js.txt
+          grep -q '\[PAN_1\]' ../../article-js.txt
+          ! grep -E 'ABCPE1234F|2345 6789 0124|HDFC0001234|98765 43210|priya\.s@example\.com' ../../article-js.txt

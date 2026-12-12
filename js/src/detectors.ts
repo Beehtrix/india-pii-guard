@@ -16,19 +16,41 @@ export interface Match {
 /** A regex that finds candidates, plus an optional validator that rejects false positives. */
 export interface Detector {
   type: string;
-  /** Must have the `g` flag. */
+  /**
+   * Must have the `g` flag. If it has a named group `value`, only that group is masked and the
+   * rest of the match is context that stays visible, for example a keyword before a number:
+   * /passport no\.? (?<value>[A-Z]\d{7})/g masks the number and keeps "passport no.".
+   * A match whose `value` group is empty or did not take part is skipped.
+   */
   pattern: RegExp;
   validate?: (value: string) => boolean;
   /** Turns different spellings of one value into one key, so they share a placeholder. */
   normalize?: (value: string) => string;
 }
 
+// Patterns with a `value` group need the `d` flag to report where the group starts. Users should
+// not have to remember it, so a copy with the flag is made once per pattern and reused.
+const withIndices = new WeakMap<RegExp, RegExp>();
+
+function scanPattern(pattern: RegExp): RegExp {
+  if (pattern.hasIndices || !/\(\?<value>/.test(pattern.source)) return pattern;
+  let copy = withIndices.get(pattern);
+  if (!copy) {
+    copy = new RegExp(pattern.source, pattern.flags + "d");
+    withIndices.set(pattern, copy);
+  }
+  return copy;
+}
+
 export function scan(detector: Detector, text: string): Match[] {
   const found: Match[] = [];
-  for (const m of text.matchAll(detector.pattern)) {
-    const value = m[0];
+  for (const m of text.matchAll(scanPattern(detector.pattern))) {
+    const group = m.indices?.groups?.value;
+    const hasGroup = m.groups !== undefined && "value" in m.groups;
+    if (hasGroup && (!group || group[0] === group[1])) continue;
+    const value = group ? text.slice(group[0], group[1]) : m[0];
     if (detector.validate && !detector.validate(value)) continue;
-    const start = m.index ?? 0;
+    const start = group ? group[0] : (m.index ?? 0);
     found.push({
       type: detector.type,
       value,

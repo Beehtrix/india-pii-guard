@@ -44,7 +44,7 @@ The library has two public functions, **mask** and **unmask**, and a **Vault** t
 A detector knows how to find one type of identifier. It has four parts:
 
 - **type:** the label used in placeholders, for example PAN.
-- **pattern:** a regular expression that finds candidates.
+- **pattern:** a regular expression that finds candidates. If it has a named group `value`, only that group is masked and the rest of the match stays visible as context (see keyword detectors below).
 - **validate** (optional): a check that rejects candidates that only look right.
 - **normalize** (optional): turns different spellings of the same value into one key.
 
@@ -167,3 +167,13 @@ The 41 cases today cover: text with no PII, single and repeated PANs, lower case
 2. Add the detector in ruby/lib/india_pii_guard/detectors.rb and add it to ALL.
 3. Add the same detector in js/src/detectors.ts and add it to ALL.
 4. Run both test suites, then add a line to CHANGELOG.md.
+
+### Keyword detectors
+
+Some identifiers have no checksum and share their shape with order, ticket or policy numbers. For those, require a keyword just before the number and mask only the number, by putting it in a named group `value`:
+
+```
+/passport no\.? ?(?<value>[A-Z]\d{7})(?!\d)/i     # Ruby (add the g flag in TypeScript)
+```
+
+`Passport no. K1234567` becomes `Passport no. [PASSPORT_1]`, and `Order K1234567` is left alone. The keyword stays visible, so the model still knows what the placeholder is. A match whose `value` group is empty or did not take part is skipped. Write the same pattern in both packages, and add shared cases both with and without the keyword.

@@ -21,6 +21,8 @@ js/LICENSE
 # Built by npm run build:playground (copy of js/dist/index.js)
 playground/india-pii-guard.js
 examples/node/node_modules/
+examples/article/node_modules/
+examples/article/package-lock.json
 examples/node/package-lock.json
 
 # Local settings and API keys: never commit (examples/.env.example is the template)

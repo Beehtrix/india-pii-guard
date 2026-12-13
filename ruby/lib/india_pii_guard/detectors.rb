@@ -10,16 +10,24 @@ module IndiaPiiGuard
   # A detector = a regex that finds candidates + an optional validator that rejects false positives.
   # normalize turns different spellings of the same value into one key,
   # so "abcpe1234f" and "ABCPE1234F" get the same placeholder.
+  #
+  # If the pattern has a named group `value`, only that group is masked and the rest of the match
+  # is context that stays visible, for example a keyword before a number:
+  # /passport no\.? (?<value>[A-Z]\d{7})/ masks the number and keeps "passport no.".
+  # A match whose value group is empty or did not take part is skipped.
   Detector = Struct.new(:type, :pattern, :validate, :normalize, keyword_init: true) do
     def scan(text)
       found = []
+      grouped = pattern.names.include?("value")
       text.scan(pattern) do
         m = Regexp.last_match
-        value = m[0]
+        part = grouped ? :value : 0
+        value = m[part]
+        next if value.nil? || value.empty?
         next if validate && !validate.call(value)
 
         key = normalize ? normalize.call(value) : value
-        found << Match.new(type: type, value: value, key: key, start: m.begin(0), finish: m.end(0))
+        found << Match.new(type: type, value: value, key: key, start: m.begin(part), finish: m.end(part))
       end
       found
     end

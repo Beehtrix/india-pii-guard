@@ -98,9 +98,12 @@ module IndiaPiiGuard
     # also appear in product codes: "k1234567", "K12345678", "KL1234567", "K123456" and "K1234567A"
     # are all left alone. ePassports are reported to use two letters and six digits; that shape is
     # not masked yet.
+    # Passport: a passport keyword, then one capital letter and 7 digits. The number alone is also
+    # the shape of order, ticket and employee numbers ("Order A1234567"), so the keyword is what
+    # makes it a passport. Passport numbers carry no checksum to confirm them.
     PASSPORT = Detector.new(
       type: "PASSPORT",
-      pattern: /(?<![A-Za-z0-9])[A-Z]\d{7}(?![A-Za-z0-9])/,
+      pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)?[:#]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/i,
       normalize: ->(v) { v.upcase }
     )
 

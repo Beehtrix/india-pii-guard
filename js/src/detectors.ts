@@ -138,7 +138,7 @@ export const IFSC: Detector = {
  */
 export const PASSPORT: Detector = {
   type: "PASSPORT",
-  pattern: /(?<![A-Za-z0-9])[A-Z]\d{7}(?![A-Za-z0-9])/g,
+  pattern: /(?:passport|पासपोर्ट)(?: no\.?| number)?(?: is)?[:#]? ?(?<value>[A-Z]\d{7})(?![A-Za-z0-9])/gi,
   normalize: (v) => v.toUpperCase(),
 };
 

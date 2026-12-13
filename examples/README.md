@@ -45,7 +45,7 @@ The library never reads the environment itself: your application reads its own c
 | Variable | Required | Meaning |
 |---|---|---|
 | `PII_GUARD_LLM` | **yes** | `offline`, `claude`, `groq` or `xai` |
-| `PII_GUARD_ONLY` / `PII_GUARD_EXCEPT` | no | Comma-separated detector names to mask only, or to skip: `aadhaar, gstin, pan, phone, email, ifsc`. Empty: mask everything |
+| `PII_GUARD_ONLY` / `PII_GUARD_EXCEPT` | no | Comma-separated detector names to mask only, or to skip: `aadhaar, gstin, pan, passport, phone, email, ifsc`. Empty: mask everything |
 | `LLM_TIMEOUT_MS` | no | How long to wait for one reply. Empty: the HTTP client's own limit |
 | **Claude** | | |
 | `ANTHROPIC_API_KEY` | **yes**, or `ant auth login` | Leave unset (not empty) to use the sign-in |

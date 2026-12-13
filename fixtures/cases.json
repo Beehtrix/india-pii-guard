@@ -1,105 +1,455 @@
 {
   "_note": "Purpose: Shared conformance cases. The Ruby and TypeScript packages must both pass every case. All numbers are synthetic. 'unmasked' defaults to 'input' when omitted. 'options' (only / except) is passed to mask.",
   "cases": [
-    { "name": "empty string", "input": "", "masked": "" },
-    { "name": "no pii", "input": "Loan of 500000 approved on 2026-11-28.", "masked": "Loan of 500000 approved on 2026-11-28." },
-
-    { "name": "pan basic", "input": "My PAN is ABCPE1234F.", "masked": "My PAN is [PAN_1]." },
-    { "name": "pan after colon", "input": "PAN:ABCPE1234F", "masked": "PAN:[PAN_1]" },
-    { "name": "two different pans", "input": "ABCPE1234F and XYZCA9876K", "masked": "[PAN_1] and [PAN_2]" },
-    { "name": "same pan twice keeps one placeholder", "input": "ABCPE1234F again ABCPE1234F", "masked": "[PAN_1] again [PAN_1]" },
+    {
+      "name": "empty string",
+      "input": "",
+      "masked": ""
+    },
+    {
+      "name": "no pii",
+      "input": "Loan of 500000 approved on 2026-11-28.",
+      "masked": "Loan of 500000 approved on 2026-11-28."
+    },
+    {
+      "name": "pan basic",
+      "input": "My PAN is ABCPE1234F.",
+      "masked": "My PAN is [PAN_1]."
+    },
+    {
+      "name": "pan after colon",
+      "input": "PAN:ABCPE1234F",
+      "masked": "PAN:[PAN_1]"
+    },
+    {
+      "name": "two different pans",
+      "input": "ABCPE1234F and XYZCA9876K",
+      "masked": "[PAN_1] and [PAN_2]"
+    },
+    {
+      "name": "same pan twice keeps one placeholder",
+      "input": "ABCPE1234F again ABCPE1234F",
+      "masked": "[PAN_1] again [PAN_1]"
+    },
     {
       "name": "pan in different case is the same value",
       "input": "PAN abcpe1234f, confirmed ABCPE1234F",
       "masked": "PAN [PAN_1], confirmed [PAN_1]",
       "unmasked": "PAN abcpe1234f, confirmed abcpe1234f"
     },
-    { "name": "pan with invalid holder type is ignored", "input": "Code ABCDE1234F", "masked": "Code ABCDE1234F" },
-    { "name": "pan glued to letters is ignored", "input": "XABCPE1234F", "masked": "XABCPE1234F" },
-    { "name": "pan glued to digits is still masked", "input": "ABCPE1234F9", "masked": "[PAN_1]9" },
-    { "name": "pan glued to a phone number in a bad export", "input": "PAN:ABCPE1234F9876543210", "masked": "PAN:[PAN_1][PHONE_1]" },
-    { "name": "pan inside hindi text", "input": "नाम: रवि, PAN: ABCPE1234F", "masked": "नाम: रवि, PAN: [PAN_1]" },
-
-    { "name": "gstin with valid check character", "input": "GSTIN 27ABCPE1234F1ZB", "masked": "GSTIN [GSTIN_1]" },
-    { "name": "gstin in lower case", "input": "gstin: 27abcpe1234f1zb", "masked": "gstin: [GSTIN_1]" },
-    { "name": "same pan registered in two states", "input": "27ABCPE1234F1ZB and 29ABCPE1234F2Z6", "masked": "[GSTIN_1] and [GSTIN_2]" },
-    { "name": "gstin and pan together", "input": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB", "masked": "PAN [PAN_1], GSTIN [GSTIN_1]" },
-    { "name": "gstin with a wrong check character still hides the pan", "input": "GSTIN 27ABCPE1234F1Z5", "masked": "GSTIN 27[PAN_1]1Z5" },
-    { "name": "gstin glued to letters is not a gstin", "input": "X27ABCPE1234F1ZB", "masked": "X27[PAN_1]1ZB" },
-
-    { "name": "aadhaar plain", "input": "Aadhaar 234567890124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with spaces", "input": "Aadhaar 2345 6789 0124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with hyphens", "input": "Aadhaar 2345-6789-0124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with non-breaking spaces (copied from a PDF)", "input": "Aadhaar 2345\u00a06789\u00a00124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with narrow no-break spaces", "input": "Aadhaar 2345\u202f6789\u202f0124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with double spaces (OCR output)", "input": "Aadhaar 2345  6789  0124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with en dashes (Word autocorrect)", "input": "Aadhaar 2345\u20136789\u20130124", "masked": "Aadhaar [AADHAAR_1]" },
-    { "name": "aadhaar with three spaces is ignored", "input": "2345   6789   0124", "masked": "2345   6789   0124" },
-    { "name": "aadhaar mixing a space and a non-breaking space is ignored", "input": "2345 6789\u00a00124", "masked": "2345 6789\u00a00124" },
-    { "name": "aadhaar after a hyphenated label", "input": "ID-234567890124", "masked": "ID-[AADHAAR_1]" },
-    { "name": "aadhaar with mixed separators is ignored", "input": "2345 6789-0124", "masked": "2345 6789-0124" },
-    { "name": "aadhaar with bad checksum is ignored", "input": "Order 234567890125", "masked": "Order 234567890125" },
-    { "name": "aadhaar cannot start with 0 or 1", "input": "Ref 123456789012", "masked": "Ref 123456789012" },
-    { "name": "13 digit number is not aadhaar", "input": "Txn 9234567890124", "masked": "Txn 9234567890124" },
+    {
+      "name": "pan with invalid holder type is ignored",
+      "input": "Code ABCDE1234F",
+      "masked": "Code ABCDE1234F"
+    },
+    {
+      "name": "pan glued to letters is ignored",
+      "input": "XABCPE1234F",
+      "masked": "XABCPE1234F"
+    },
+    {
+      "name": "pan glued to digits is still masked",
+      "input": "ABCPE1234F9",
+      "masked": "[PAN_1]9"
+    },
+    {
+      "name": "pan glued to a phone number in a bad export",
+      "input": "PAN:ABCPE1234F9876543210",
+      "masked": "PAN:[PAN_1][PHONE_1]"
+    },
+    {
+      "name": "pan inside hindi text",
+      "input": "नाम: रवि, PAN: ABCPE1234F",
+      "masked": "नाम: रवि, PAN: [PAN_1]"
+    },
+    {
+      "name": "gstin with valid check character",
+      "input": "GSTIN 27ABCPE1234F1ZB",
+      "masked": "GSTIN [GSTIN_1]"
+    },
+    {
+      "name": "gstin in lower case",
+      "input": "gstin: 27abcpe1234f1zb",
+      "masked": "gstin: [GSTIN_1]"
+    },
+    {
+      "name": "same pan registered in two states",
+      "input": "27ABCPE1234F1ZB and 29ABCPE1234F2Z6",
+      "masked": "[GSTIN_1] and [GSTIN_2]"
+    },
+    {
+      "name": "gstin and pan together",
+      "input": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB",
+      "masked": "PAN [PAN_1], GSTIN [GSTIN_1]"
+    },
+    {
+      "name": "gstin with a wrong check character still hides the pan",
+      "input": "GSTIN 27ABCPE1234F1Z5",
+      "masked": "GSTIN 27[PAN_1]1Z5"
+    },
+    {
+      "name": "gstin glued to letters is not a gstin",
+      "input": "X27ABCPE1234F1ZB",
+      "masked": "X27[PAN_1]1ZB"
+    },
+    {
+      "name": "aadhaar plain",
+      "input": "Aadhaar 234567890124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with spaces",
+      "input": "Aadhaar 2345 6789 0124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with hyphens",
+      "input": "Aadhaar 2345-6789-0124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with non-breaking spaces (copied from a PDF)",
+      "input": "Aadhaar 2345 6789 0124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with narrow no-break spaces",
+      "input": "Aadhaar 2345 6789 0124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with double spaces (OCR output)",
+      "input": "Aadhaar 2345  6789  0124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with en dashes (Word autocorrect)",
+      "input": "Aadhaar 2345–6789–0124",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with three spaces is ignored",
+      "input": "2345   6789   0124",
+      "masked": "2345   6789   0124"
+    },
+    {
+      "name": "aadhaar mixing a space and a non-breaking space is ignored",
+      "input": "2345 6789 0124",
+      "masked": "2345 6789 0124"
+    },
+    {
+      "name": "aadhaar after a hyphenated label",
+      "input": "ID-234567890124",
+      "masked": "ID-[AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar with mixed separators is ignored",
+      "input": "2345 6789-0124",
+      "masked": "2345 6789-0124"
+    },
+    {
+      "name": "aadhaar with bad checksum is ignored",
+      "input": "Order 234567890125",
+      "masked": "Order 234567890125"
+    },
+    {
+      "name": "aadhaar cannot start with 0 or 1",
+      "input": "Ref 123456789012",
+      "masked": "Ref 123456789012"
+    },
+    {
+      "name": "13 digit number is not aadhaar",
+      "input": "Txn 9234567890124",
+      "masked": "Txn 9234567890124"
+    },
     {
       "name": "same aadhaar in two formats keeps one placeholder",
       "input": "234567890124 / 2345 6789 0124",
       "masked": "[AADHAAR_1] / [AADHAAR_1]",
       "unmasked": "234567890124 / 234567890124"
     },
-
-    {"name": "aadhaar in devanagari digits", "input": "आधार २३४५ ६७८९ ०१२४", "masked": "आधार [AADHAAR_1]"},
-    {"name": "aadhaar in bengali digits", "input": "আধার ২৩৪৫ ৬৭৮৯ ০১২৪", "masked": "আধার [AADHAAR_1]"},
-    {"name": "aadhaar in tamil digits", "input": "ஆதார் ௨௩௪௫ ௬௭௮௯ ௦௧௨௪", "masked": "ஆதார் [AADHAAR_1]"},
-    {"name": "aadhaar in gujarati digits without spaces", "input": "આધાર ૨૩૪૫૬૭૮૯૦૧૨૪", "masked": "આધાર [AADHAAR_1]"},
-    {"name": "same aadhaar in devanagari and latin digits keeps one placeholder", "input": "२३४५६७८९०१२४ / 234567890124", "masked": "[AADHAAR_1] / [AADHAAR_1]", "unmasked": "२३४५६७८९०१२४ / २३४५६७८९०१२४"},
-    {"name": "devanagari digits with bad checksum are ignored", "input": "आदेश २३४५६७८९०१२५", "masked": "आदेश २३४५६७८९०१२५"},
-    {"name": "pan with devanagari digits", "input": "PAN ABCPE१२३४F", "masked": "PAN [PAN_1]"},
-
-    {"name": "phone with +91 and a space", "input": "Call +91 98765 43210", "masked": "Call [PHONE_1]"},
-    {"name": "phone as 10 digits", "input": "Mobile: 9876543210", "masked": "Mobile: [PHONE_1]"},
-    {"name": "phone with +91-", "input": "+91-9876543210", "masked": "[PHONE_1]"},
-    {"name": "phone with 0091", "input": "0091 98765 43210", "masked": "[PHONE_1]"},
-    {"name": "phone with leading 0", "input": "Ph 098765 43210", "masked": "Ph [PHONE_1]"},
-    {"name": "phone written 3-3-4", "input": "987 654 3210", "masked": "[PHONE_1]"},
-    {"name": "same phone in two formats keeps one placeholder", "input": "+91 98765 43210 / 9876543210", "masked": "[PHONE_1] / [PHONE_1]", "unmasked": "+91 98765 43210 / +91 98765 43210"},
-    {"name": "number starting with 5 is not a mobile", "input": "Ref 5876543210", "masked": "Ref 5876543210"},
-    {"name": "11-digit number is not a mobile", "input": "Txn 98765432101", "masked": "Txn 98765432101"},
-    {"name": "mobile digits inside a longer number are ignored", "input": "ID 1239876543210", "masked": "ID 1239876543210"},
-    {"name": "phone in devanagari digits", "input": "फ़ोन ९८७६५ ४३२१०", "masked": "फ़ोन [PHONE_1]"},
-    {"name": "aadhaar starting with 9 stays an aadhaar", "input": "Aadhaar 987654321012", "masked": "Aadhaar [AADHAAR_1]"},
-    {"name": "email", "input": "Mail ravi.kumar+loans@example.co.in today", "masked": "Mail [EMAIL_1] today"},
-    {"name": "email in different case is the same value", "input": "RAVI@EXAMPLE.COM and ravi@example.com", "masked": "[EMAIL_1] and [EMAIL_1]", "unmasked": "RAVI@EXAMPLE.COM and RAVI@EXAMPLE.COM"},
-    {"name": "email at the end of a sentence", "input": "Write to ravi@example.com.", "masked": "Write to [EMAIL_1]."},
-    {"name": "address without a domain ending is not an email", "input": "ravi@localhost", "masked": "ravi@localhost"},
-    {"name": "phone number used as an email name stays one email", "input": "9876543210@example.com", "masked": "[EMAIL_1]"},
-    {"name": "ifsc", "input": "IFSC HDFC0001234", "masked": "IFSC [IFSC_1]"},
-    {"name": "ifsc in lower case", "input": "ifsc: sbin0005943", "masked": "ifsc: [IFSC_1]"},
-    {"name": "ifsc needs a 0 as the 5th character", "input": "HDFC1001234", "masked": "HDFC1001234"},
-    {"name": "ifsc glued to letters is ignored", "input": "XHDFC0001234", "masked": "XHDFC0001234"},
-    {"name": "bank details record", "input": "Ravi, ravi@example.com, +91 98765 43210, IFSC HDFC0001234, PAN ABCPE1234F", "masked": "Ravi, [EMAIL_1], [PHONE_1], IFSC [IFSC_1], PAN [PAN_1]"},
-    {"name": "only pan", "input": "PAN ABCPE1234F, Aadhaar 234567890124", "options": {"only": ["pan"]}, "masked": "PAN [PAN_1], Aadhaar 234567890124"},
-    {"name": "except aadhaar", "input": "PAN ABCPE1234F, Aadhaar 234567890124", "options": {"except": ["aadhaar"]}, "masked": "PAN [PAN_1], Aadhaar 234567890124"},
-    {"name": "detector names are case-insensitive", "input": "PAN ABCPE1234F", "options": {"only": ["PAN"]}, "masked": "PAN [PAN_1]"},
-    {"name": "turning gstin off still hides the pan inside it", "input": "GSTIN 27ABCPE1234F1ZB", "options": {"except": ["gstin"]}, "masked": "GSTIN 27[PAN_1]1ZB"},
-    {"name": "only aadhaar leaves pan and gstin visible", "input": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB, Aadhaar 2345 6789 0124", "options": {"only": ["aadhaar"]}, "masked": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB, Aadhaar [AADHAAR_1]"},
-
+    {
+      "name": "aadhaar in devanagari digits",
+      "input": "आधार २३४५ ६७८९ ०१२४",
+      "masked": "आधार [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar in bengali digits",
+      "input": "আধার ২৩৪৫ ৬৭৮৯ ০১২৪",
+      "masked": "আধার [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar in tamil digits",
+      "input": "ஆதார் ௨௩௪௫ ௬௭௮௯ ௦௧௨௪",
+      "masked": "ஆதார் [AADHAAR_1]"
+    },
+    {
+      "name": "aadhaar in gujarati digits without spaces",
+      "input": "આધાર ૨૩૪૫૬૭૮૯૦૧૨૪",
+      "masked": "આધાર [AADHAAR_1]"
+    },
+    {
+      "name": "same aadhaar in devanagari and latin digits keeps one placeholder",
+      "input": "२३४५६७८९०१२४ / 234567890124",
+      "masked": "[AADHAAR_1] / [AADHAAR_1]",
+      "unmasked": "२३४५६७८९०१२४ / २३४५६७८९०१२४"
+    },
+    {
+      "name": "devanagari digits with bad checksum are ignored",
+      "input": "आदेश २३४५६७८९०१२५",
+      "masked": "आदेश २३४५६७८९०१२५"
+    },
+    {
+      "name": "pan with devanagari digits",
+      "input": "PAN ABCPE१२३४F",
+      "masked": "PAN [PAN_1]"
+    },
+    {
+      "name": "phone with +91 and a space",
+      "input": "Call +91 98765 43210",
+      "masked": "Call [PHONE_1]"
+    },
+    {
+      "name": "phone as 10 digits",
+      "input": "Mobile: 9876543210",
+      "masked": "Mobile: [PHONE_1]"
+    },
+    {
+      "name": "phone with +91-",
+      "input": "+91-9876543210",
+      "masked": "[PHONE_1]"
+    },
+    {
+      "name": "phone with 0091",
+      "input": "0091 98765 43210",
+      "masked": "[PHONE_1]"
+    },
+    {
+      "name": "phone with leading 0",
+      "input": "Ph 098765 43210",
+      "masked": "Ph [PHONE_1]"
+    },
+    {
+      "name": "phone written 3-3-4",
+      "input": "987 654 3210",
+      "masked": "[PHONE_1]"
+    },
+    {
+      "name": "same phone in two formats keeps one placeholder",
+      "input": "+91 98765 43210 / 9876543210",
+      "masked": "[PHONE_1] / [PHONE_1]",
+      "unmasked": "+91 98765 43210 / +91 98765 43210"
+    },
+    {
+      "name": "number starting with 5 is not a mobile",
+      "input": "Ref 5876543210",
+      "masked": "Ref 5876543210"
+    },
+    {
+      "name": "11-digit number is not a mobile",
+      "input": "Txn 98765432101",
+      "masked": "Txn 98765432101"
+    },
+    {
+      "name": "mobile digits inside a longer number are ignored",
+      "input": "ID 1239876543210",
+      "masked": "ID 1239876543210"
+    },
+    {
+      "name": "phone in devanagari digits",
+      "input": "फ़ोन ९८७६५ ४३२१०",
+      "masked": "फ़ोन [PHONE_1]"
+    },
+    {
+      "name": "aadhaar starting with 9 stays an aadhaar",
+      "input": "Aadhaar 987654321012",
+      "masked": "Aadhaar [AADHAAR_1]"
+    },
+    {
+      "name": "email",
+      "input": "Mail ravi.kumar+loans@example.co.in today",
+      "masked": "Mail [EMAIL_1] today"
+    },
+    {
+      "name": "email in different case is the same value",
+      "input": "RAVI@EXAMPLE.COM and ravi@example.com",
+      "masked": "[EMAIL_1] and [EMAIL_1]",
+      "unmasked": "RAVI@EXAMPLE.COM and RAVI@EXAMPLE.COM"
+    },
+    {
+      "name": "email at the end of a sentence",
+      "input": "Write to ravi@example.com.",
+      "masked": "Write to [EMAIL_1]."
+    },
+    {
+      "name": "address without a domain ending is not an email",
+      "input": "ravi@localhost",
+      "masked": "ravi@localhost"
+    },
+    {
+      "name": "phone number used as an email name stays one email",
+      "input": "9876543210@example.com",
+      "masked": "[EMAIL_1]"
+    },
+    {
+      "name": "ifsc",
+      "input": "IFSC HDFC0001234",
+      "masked": "IFSC [IFSC_1]"
+    },
+    {
+      "name": "ifsc in lower case",
+      "input": "ifsc: sbin0005943",
+      "masked": "ifsc: [IFSC_1]"
+    },
+    {
+      "name": "ifsc needs a 0 as the 5th character",
+      "input": "HDFC1001234",
+      "masked": "HDFC1001234"
+    },
+    {
+      "name": "ifsc glued to letters is ignored",
+      "input": "XHDFC0001234",
+      "masked": "XHDFC0001234"
+    },
+    {
+      "name": "bank details record",
+      "input": "Ravi, ravi@example.com, +91 98765 43210, IFSC HDFC0001234, PAN ABCPE1234F",
+      "masked": "Ravi, [EMAIL_1], [PHONE_1], IFSC [IFSC_1], PAN [PAN_1]"
+    },
+    {
+      "name": "only pan",
+      "input": "PAN ABCPE1234F, Aadhaar 234567890124",
+      "options": {
+        "only": [
+          "pan"
+        ]
+      },
+      "masked": "PAN [PAN_1], Aadhaar 234567890124"
+    },
+    {
+      "name": "except aadhaar",
+      "input": "PAN ABCPE1234F, Aadhaar 234567890124",
+      "options": {
+        "except": [
+          "aadhaar"
+        ]
+      },
+      "masked": "PAN [PAN_1], Aadhaar 234567890124"
+    },
+    {
+      "name": "detector names are case-insensitive",
+      "input": "PAN ABCPE1234F",
+      "options": {
+        "only": [
+          "PAN"
+        ]
+      },
+      "masked": "PAN [PAN_1]"
+    },
+    {
+      "name": "turning gstin off still hides the pan inside it",
+      "input": "GSTIN 27ABCPE1234F1ZB",
+      "options": {
+        "except": [
+          "gstin"
+        ]
+      },
+      "masked": "GSTIN 27[PAN_1]1ZB"
+    },
+    {
+      "name": "only aadhaar leaves pan and gstin visible",
+      "input": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB, Aadhaar 2345 6789 0124",
+      "options": {
+        "only": [
+          "aadhaar"
+        ]
+      },
+      "masked": "PAN ABCPE1234F, GSTIN 27ABCPE1234F1ZB, Aadhaar [AADHAAR_1]"
+    },
     {
       "name": "mixed record",
       "input": "Customer Ravi, PAN ABCPE1234F, Aadhaar 9876 5432 1012, alt Aadhaar 512345678903, loan 500000.",
       "masked": "Customer Ravi, PAN [PAN_1], Aadhaar [AADHAAR_1], alt Aadhaar [AADHAAR_2], loan 500000.",
       "replies": [
-        { "reply": "Verified [PAN_1] against [AADHAAR_1].", "expected": "Verified ABCPE1234F against 9876 5432 1012." },
-        { "reply": "Unknown [PAN_9] stays as is.", "expected": "Unknown [PAN_9] stays as is." }
+        {
+          "reply": "Verified [PAN_1] against [AADHAAR_1].",
+          "expected": "Verified ABCPE1234F against 9876 5432 1012."
+        },
+        {
+          "reply": "Unknown [PAN_9] stays as is.",
+          "expected": "Unknown [PAN_9] stays as is."
+        }
       ]
     },
-    {"name": "passport", "input": "Passport K1234567 issued", "masked": "Passport [PASSPORT_1] issued"},
-    {"name": "passport with other PII", "input": "PAN ABCPE1234F, passport K1234567", "masked": "PAN [PAN_1], passport [PASSPORT_1]"},
-    {"name": "passport is capital-only, so a lower-case code is ignored", "input": "k1234567", "masked": "k1234567"},
-    {"name": "eight digits after the letter is not a passport", "input": "K12345678", "masked": "K12345678"},
-    {"name": "two letters before the digits is not a passport", "input": "KL1234567", "masked": "KL1234567"},
-    {"name": "six digits after the letter is not a passport", "input": "K123456", "masked": "K123456"},
-    {"name": "a trailing letter is not a passport", "input": "K1234567A", "masked": "K1234567A"},
-    {"name": "passport glued to a product code is ignored", "input": "SKUK1234567", "masked": "SKUK1234567"}
+    {
+      "name": "passport",
+      "input": "Passport K1234567 issued",
+      "masked": "Passport [PASSPORT_1] issued"
+    },
+    {
+      "name": "passport with other PII",
+      "input": "PAN ABCPE1234F, passport K1234567",
+      "masked": "PAN [PAN_1], passport [PASSPORT_1]"
+    },
+    {
+      "name": "passport is capital-only, so a lower-case code is ignored",
+      "input": "k1234567",
+      "masked": "k1234567"
+    },
+    {
+      "name": "eight digits after the letter is not a passport",
+      "input": "K12345678",
+      "masked": "K12345678"
+    },
+    {
+      "name": "two letters before the digits is not a passport",
+      "input": "KL1234567",
+      "masked": "KL1234567"
+    },
+    {
+      "name": "six digits after the letter is not a passport",
+      "input": "K123456",
+      "masked": "K123456"
+    },
+    {
+      "name": "a trailing letter is not a passport",
+      "input": "K1234567A",
+      "masked": "K1234567A"
+    },
+    {
+      "name": "passport glued to a product code is ignored",
+      "input": "SKUK1234567",
+      "masked": "SKUK1234567"
+    },
+    {
+      "name": "passport number keyword",
+      "input": "Passport no. K1234567",
+      "masked": "Passport no. [PASSPORT_1]"
+    },
+    {
+      "name": "passport number is",
+      "input": "passport number is K1234567",
+      "masked": "passport number is [PASSPORT_1]"
+    },
+    {
+      "name": "passport keyword in Devanagari",
+      "input": "पासपोर्ट K१२३४५६७",
+      "masked": "पासपोर्ट [PASSPORT_1]"
+    },
+    {
+      "name": "order id is not a passport",
+      "input": "Order A1234567 shipped",
+      "masked": "Order A1234567 shipped"
+    },
+    {
+      "name": "employee id is not a passport",
+      "input": "Employee ID E1234567",
+      "masked": "Employee ID E1234567"
+    },
+    {
+      "name": "ticket id is not a passport",
+      "input": "Ticket T1234567 opened",
+      "masked": "Ticket T1234567 opened"
+    }
   ]
 }

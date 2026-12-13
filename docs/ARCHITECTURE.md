@@ -117,7 +117,7 @@ The vault is the memory of the masking.
 
 ### Choosing detectors
 
-Each detector has a name taken from its type: aadhaar, gstin, pan, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
+Each detector has a name taken from its type: aadhaar, gstin, pan, passport, phone, email, ifsc. Users pick detectors with only (mask just these) or except (mask everything but these), per call or as an app-wide default (IndiaPiiGuard.configure in Ruby, createGuard in TypeScript). The choice is checked when it is made: an unknown name, only and except together, or a choice that leaves no detector raises an error. A privacy library must never silently stop masking because of a typo.
 
 ### Guard
 

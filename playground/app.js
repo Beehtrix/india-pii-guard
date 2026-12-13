@@ -2,7 +2,7 @@
 //   masked text, vault and round trip on every keystroke.
 import { DETECTOR_NAMES, mask, unmask } from "./india-pii-guard.js";
 
-const LABELS = { aadhaar: "Aadhaar", gstin: "GSTIN", pan: "PAN", phone: "Mobile", email: "Email", ifsc: "IFSC" };
+const LABELS = { aadhaar: "Aadhaar", gstin: "GSTIN", pan: "PAN", passport: "Passport", phone: "Mobile", email: "Email", ifsc: "IFSC" };
 
 // Synthetic data only.
 const PRESETS = {
